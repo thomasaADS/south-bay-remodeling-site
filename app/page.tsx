@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { business, businessId, businessRatingNode } from "./business";
+import { business, businessRatingNode } from "./business";
 import { CoverImage } from "./cover-image";
 import { Navigation, ProjectJourney } from "./site-interactions";
 import { ConsultationForm } from "./consultation-form";
@@ -11,10 +11,13 @@ import { SeoFooter } from "./seo-footer";
 import { cities, faqs, services } from "./site-data";
 import { defaultShareImage, siteUrl, serializeJsonLd, webPageSchema } from "./seo";
 
-const title = "Home Remodeling Contractor in San Jose | FORMA";
+const title = "Home Remodeling Contractor San Jose | Design-Build | FORMA";
 // Keep at 150 characters or fewer.
 const description =
-  "Licensed home remodeling contractor in San Jose (CSLB #1162108). Kitchens, bathrooms, home additions and more. Book a free consultation.";
+  "Licensed San Jose design-build contractor (CSLB #1162108). Kitchens, baths, additions across 8 South Bay cities. Free consultation.";
+// Link previews only (Open Graph). Search results and Twitter use `description`.
+const shareDescription =
+  "One connected team for your kitchen, bathroom or whole-home remodel in San Jose and the South Bay. See finished work and book a free consultation.";
 
 export const metadata: Metadata = {
   title: {
@@ -29,7 +32,7 @@ export const metadata: Metadata = {
     type: "website",
     url: siteUrl,
     title,
-    description,
+    description: shareDescription,
     siteName: "FORMA Design + Build",
     locale: "en_US",
     images: [
@@ -74,22 +77,7 @@ export default function Home() {
     "@context": "https://schema.org",
     "@graph": [
       webPageSchema(title, description, "/"),
-      // The GeneralContractor and WebSite nodes are published sitewide from app/layout.tsx.
-      {
-        "@type": "OfferCatalog",
-        "@id": "https://formadpb.com/#services",
-        name: "Residential remodeling and construction services",
-        itemListElement: services.map((service) => ({
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            "@id": `https://formadpb.com/services/${service.slug}#service`,
-            name: service.title,
-            url: `https://formadpb.com/services/${service.slug}`,
-            provider: { "@id": businessId },
-          },
-        })),
-      },
+      // The GeneralContractor (with its service catalog) and WebSite nodes are published sitewide from app/layout.tsx.
       {
         "@type": "FAQPage",
         "@id": "https://formadpb.com/#faq",
@@ -133,7 +121,7 @@ export default function Home() {
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#consultation">
-                Start your project
+                Book a free consultation
               </a>
               <Link className="button button-secondary" href="/projects">
                 See our work
@@ -151,7 +139,7 @@ export default function Home() {
           <div className="hero-visual">
             <CoverImage
               src="/images/hero-indoor-outdoor.webp"
-              alt="Design inspiration: a white oak kitchen opening to a California courtyard"
+              alt="White oak kitchen opening to a California courtyard through wide glass doors (design inspiration)"
               sizes="(max-width: 620px) 100vw, (max-width: 900px) 90vw, 55vw"
               priority
             />
@@ -270,8 +258,7 @@ export default function Home() {
                 {service.image && (
                   <CoverImage
                     src={service.image}
-                    alt=""
-                    decorative
+                    alt={service.imageAlt ?? `${service.title} in San Jose`}
                     sizes="(max-width: 620px) 100vw, (max-width: 900px) 90vw, 55vw"
                   />
                 )}
@@ -345,7 +332,7 @@ export default function Home() {
           <div className="difference-visual">
             <CoverImage
               src="/images/kitchen-remodel.webp"
-              alt="Design inspiration: natural oak kitchen cabinetry"
+              alt="Natural oak kitchen cabinetry with integrated handles (design inspiration)"
               sizes="(max-width: 620px) 100vw, (max-width: 900px) 90vw, 55vw"
             />
             <div className="difference-badge">
@@ -410,7 +397,7 @@ export default function Home() {
             <p className="eyebrow">Local by design</p>
             <h2>Serving homeowners across the South Bay.</h2>
             <p>
-              Based at 360 S Market St in San Jose, FORMA serves homeowners
+              Based at {business.street} in San Jose, FORMA serves homeowners
               across the South Bay. Every city has its own housing stock, review
               path and neighborhood character, and the project plan should
               reflect those local conditions from day one.

@@ -48,6 +48,7 @@ export default function GuidesPage() {
             <section key={guide.slug}>
               <h2><Link href={`/guides/${guide.slug}`}>{guide.title}</Link></h2>
               <p>{guide.summary}</p>
+              <p><small>Updated <time dateTime={guide.dateModified}>{new Date(`${guide.dateModified}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time></small></p>
               <p><Link href={`/guides/${guide.slug}`}>Read the guide</Link> · Related service: <Link href={`/services/${service.slug}`}>{service.title} in San Jose</Link></p>
             </section>
           );

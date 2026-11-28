@@ -8,6 +8,10 @@ export type Service = {
   shortTitle: string;
   seoTitle: string;
   metaDescription: string;
+  /** Wording for link previews (Open Graph) only. */
+  shareDescription: string;
+  /** The project as a noun phrase for question headings, e.g. "a kitchen remodel". */
+  noun: string;
   planningNote: string;
   text: string;
   image?: string;
@@ -29,7 +33,9 @@ export const services: Service[] = [
     h1: "Kitchen Remodeling in San Jose, CA",
     shortTitle: "Kitchens",
     seoTitle: "Kitchen Remodeling San Jose | Licensed Design-Build | FORMA",
-    metaDescription: "Kitchen remodeling in San Jose by a licensed design-build contractor (CSLB #1162108). Layout, cabinets, permits and build. Book a free consultation.",
+    metaDescription: "Kitchen remodeling in San Jose by a licensed design-build contractor. Book a free consultation. Layout, cabinets, permits and build. CSLB #1162108.",
+    shareDescription: "A kitchen planned around how your household cooks and gathers. See a finished San Jose remodel and talk to FORMA about yours.",
+    noun: "a kitchen remodel",
     planningNote: "Before comparing kitchen proposals, decide whether the layout will stay in place or move. Cabinet dimensions, appliance specifications and utility locations affect each other. Separate essential improvements from optional finishes, and ask what demolition, electrical, plumbing and installation work each proposal includes.",
     text: "Thoughtful layouts, custom cabinetry, lighting, surfaces and finish details designed around how your household actually lives.",
     image: "/images/projects/san-jose-kitchen-remodel-open-plan.webp",
@@ -55,7 +61,9 @@ export const services: Service[] = [
     h1: "Bathroom Remodeling in San Jose, CA",
     shortTitle: "Bathrooms",
     seoTitle: "Bathroom Remodeling San Jose | Licensed Design-Build | FORMA",
-    metaDescription: "Bathroom remodeling in San Jose by a licensed design-build contractor (CSLB #1162108). Showers, tile, plumbing and permits. Book a free consultation.",
+    metaDescription: "Bathroom remodeling in San Jose by a licensed design-build contractor. Book a free consultation. Showers, tile, plumbing and permits. CSLB #1162108.",
+    shareDescription: "A calmer, better-working bathroom, built by one team from layout to final tile. See a finished San Jose remodel by FORMA.",
+    noun: "a bathroom remodel",
     planningNote: "Start a bathroom scope with layout, moisture control and daily use. A shower conversion can affect the drain, floor build-up, waterproofing and door clearances. Confirm these details before ordering tile or fixtures so the finished design can be built within the available space.",
     text: "Calm, highly functional bathrooms—from efficient guest baths to complete primary-suite transformations.",
     image: "/images/projects/san-jose-bathroom-remodel-green-vanity.webp",
@@ -81,7 +89,9 @@ export const services: Service[] = [
     h1: "Home Additions in San Jose, CA",
     shortTitle: "Home additions",
     seoTitle: "Home Additions in San Jose | Licensed Design-Build | FORMA",
-    metaDescription: "Home additions in San Jose: room additions, second stories and ADUs by a licensed design-build contractor (CSLB #1162108). Book a free consultation.",
+    metaDescription: "Home additions in San Jose by a licensed design-build contractor. Book a free consultation. Room additions, second stories and ADUs. CSLB #1162108.",
+    shareDescription: "More room on the lot you already own. FORMA designs, permits and builds room additions, second stories and ADUs in San Jose.",
+    noun: "a home addition",
     planningNote: "Before sketching a floor plan, find out what your lot allows. Setbacks, lot coverage, floor area ratio and height limits decide where an addition can go and how large it can be. Note where utilities enter the house, where the yard slopes and which trees you want to keep, because each of these affects the foundation and the layout.",
     text: "Room additions, second-story additions and ADUs that add space on the lot you already own, from feasibility through final inspection.",
     intro: "Add the space your household needs without leaving the neighborhood. FORMA designs and builds room additions, second-story additions, ADUs and whole-home expansion in San Jose, with zoning, engineering, permits and construction handled as one scope.",
@@ -105,7 +115,9 @@ export const services: Service[] = [
     h1: "Landscaping in San Jose, CA",
     shortTitle: "Landscaping",
     seoTitle: "Landscaping in San Jose | Licensed Design-Build | FORMA",
-    metaDescription: "Landscaping in San Jose by a licensed design-build contractor (CSLB #1162108). Patios, decks, planting, drainage and lighting. Book a free consultation.",
+    metaDescription: "Landscaping in San Jose by a licensed design-build contractor. Book a free consultation. Patios, decks, planting, drainage and lighting. CSLB #1162108.",
+    shareDescription: "A yard that works as another room of the house. Patios, decks, planting and lighting designed and built by FORMA in San Jose.",
+    noun: "a landscaping project",
     planningNote: "Map how people move from the house into the yard before choosing materials. Note where water collects, which areas need shade and how much maintenance you want to take on. Existing trees, slopes and access for construction can affect what is practical on the property.",
     text: "Outdoor rooms, hardscape, planting, decks and gathering spaces designed for the South Bay’s indoor-outdoor lifestyle.",
     intro: "Outdoor space works best when it is planned as an extension of the home. FORMA considers access, shade, privacy, drainage, planting and gathering areas as one connected composition.",
@@ -129,7 +141,9 @@ export const services: Service[] = [
     h1: "Interior + Exterior Painting in San Jose, CA",
     shortTitle: "Painting",
     seoTitle: "House Painting in San Jose | Licensed Design-Build | FORMA",
-    metaDescription: "Interior and exterior painting in San Jose by a licensed contractor (CSLB #1162108). Prep, repairs and lasting finishes. Book a free consultation.",
+    metaDescription: "Interior and exterior painting in San Jose by a licensed contractor. Book a free consultation. Prep, repairs and lasting finishes. CSLB #1162108.",
+    shareDescription: "Careful prep, clean lines and a finish that lasts. Interior and exterior painting in San Jose by FORMA Design + Build.",
+    noun: "a house painting project",
     planningNote: "A clear painting scope names the surfaces being coated and the preparation included. Note peeling paint, cracks, moisture marks and changes between materials before choosing a finish. Repairing the underlying problem matters when surface damage is caused by water or movement.",
     text: "Meticulous preparation and a refined finish that brings the architecture, materials and color story together.",
     intro: "Paint is the final visible layer, but the quality of the result depends on preparation, repair, product selection and clean transitions. FORMA coordinates color and finish with the surrounding materials and project scope.",

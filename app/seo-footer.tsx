@@ -17,7 +17,7 @@ export function SeoFooter({ home = false }: { home?: boolean }) {
           loading="lazy"
         />
         <p>Thoughtful design. Coordinated construction. Homes made for South Bay living.</p>
-        {home ? <a href="#top">Back to top</a> : <Link href="/#consultation">Start a project</Link>}
+        {home ? <a href="#top">Back to top</a> : <Link href="/#consultation">Book a free consultation</Link>}
       </div>
       <div className="footer-links">
         <div>
@@ -37,7 +37,7 @@ export function SeoFooter({ home = false }: { home?: boolean }) {
           <Link href="/remodeling-planning-guide">Remodeling Planning Guide</Link>
           <Link href="/guides">Remodeling Guides</Link>
           <Link href="/#approach">Our Approach</Link>
-          <Link href="/#consultation">Start a Project</Link>
+          <Link href="/#consultation">Book a Free Consultation</Link>
           <a href={business.instagram} target="_blank" rel="noopener noreferrer" aria-label="FORMA on Instagram (opens in a new tab)">
             Instagram
           </a>

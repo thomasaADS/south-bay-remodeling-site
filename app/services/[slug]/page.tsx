@@ -11,12 +11,12 @@ import { serviceContent } from "../../service-content";
 import { servicePlanning } from "../../service-planning";
 import { Navigation } from "../../site-interactions";
 import { SeoFooter } from "../../seo-footer";
-import { services } from "../../site-data";
+import { cities, services } from "../../site-data";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
 const fallbackImage = "/images/hero-indoor-outdoor.webp";
-const fallbackAlt = "Design inspiration: a kitchen opening to a California courtyard through wide glass doors";
+const fallbackAlt = "Kitchen opening to a California courtyard through wide glass doors (design inspiration)";
 
 // Unknown slugs get the static custom 404 page (a real 404 status with full HTML).
 export const dynamicParams = false;
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const service = services.find((item) => item.slug === slug);
   if (!service) return {};
-  return pageMetadata(service.seoTitle, service.metaDescription, `/services/${service.slug}`);
+  return pageMetadata(service.seoTitle, service.metaDescription, `/services/${service.slug}`, { shareDescription: service.shareDescription });
 }
 
 export default async function ServicePage({ params }: PageProps) {
@@ -44,6 +44,8 @@ export default async function ServicePage({ params }: PageProps) {
   const pageUrl = `${siteUrl}${path}`;
   const related = content.related.map((relatedSlug) => services.find((item) => item.slug === relatedSlug)!);
   const guide = guides.find((item) => item.slug === content.guide);
+  // Every guide written for this service, plus the one named as its main cost or timeline guide.
+  const relatedGuides = guides.filter((item) => item.service === service.slug || item.slug === content.guide);
   const ratingNode = businessRatingNode(reviewSchema(service.slug));
 
   const structuredData = {
@@ -155,24 +157,24 @@ export default async function ServicePage({ params }: PageProps) {
 
         <section className="service-planning" id="timeline" aria-labelledby="timeline-title">
           <p className="eyebrow">Typical timeline</p>
-          <h2 id="timeline-title">How long {lower} takes</h2>
+          <h2 id="timeline-title">How long does {service.noun} take in San Jose?</h2>
           <p>{content.timeline.intro}</p>
           <div className="service-planning-grid">
             {content.timeline.phases.map((item) => <article key={item.phase}><h3>{item.phase}</h3><p><strong>{item.duration}</strong></p><p>{item.note}</p></article>)}
           </div>
-          <p>{content.timeline.outro}</p>
+          <p>{content.timeline.outro} For a wider view, see <Link href="/guides/how-long-does-a-remodel-take-bay-area">how long a remodel takes in the Bay Area</Link>.</p>
         </section>
 
         <section className="service-planning" id="permits" aria-labelledby="permits-title">
           <p className="eyebrow">Permits and code</p>
-          <h2 id="permits-title">San Jose permit requirements for {lower}</h2>
+          <h2 id="permits-title">Does {service.noun} need a permit in San Jose?</h2>
           {content.permits.map((paragraph) => <p key={paragraph}><RichText text={paragraph} /></p>)}
           <p>For a property outside San Jose, the permit path is set by that city. See the <Link href="/service-areas">South Bay cities we serve</Link> for the building department in each one.</p>
         </section>
 
         <section className="service-planning" id="cost" aria-labelledby="cost-title">
           <p className="eyebrow">Cost factors</p>
-          <h2 id="cost-title">What affects {lower} cost in San Jose</h2>
+          <h2 id="cost-title">What affects the cost of {service.noun} in San Jose?</h2>
           <div className="service-planning-grid">
             {content.costFactors.map((item) => <article key={item.title}><h3>{item.title}</h3><p>{item.text}</p></article>)}
           </div>
@@ -183,7 +185,7 @@ export default async function ServicePage({ params }: PageProps) {
 
         <section className="service-planning" id="materials" aria-labelledby="materials-title">
           <p className="eyebrow">Materials and options</p>
-          <h2 id="materials-title">{service.title} materials and options</h2>
+          <h2 id="materials-title">Which materials and options suit {service.noun}?</h2>
           <div className="service-planning-grid">
             {content.materials.map((item) => <article key={item.title}><h3>{item.title}</h3><p>{item.text}</p></article>)}
           </div>
@@ -199,7 +201,7 @@ export default async function ServicePage({ params }: PageProps) {
         <section className="service-planning" id="why-forma" aria-labelledby="why-forma-title">
           <p className="eyebrow">Licensed. Bonded. Insured.</p>
           <h2 id="why-forma-title">Why San Jose homeowners choose FORMA for {lower}</h2>
-          <p>{business.name} is a design-build general contractor based at {business.street}, {business.city}, {business.region} {business.postalCode}. One team is responsible for the design, the permits and the construction, so there is no gap between what was drawn and what gets built.</p>
+          <p>{business.name} is a design-build general contractor based at {business.street}, {business.city}, {business.region} {business.postalCode}, and <Link href="/service-areas/san-jose">remodels homes across San Jose</Link>. One team is responsible for the design, the permits and the construction, so there is no gap between what was drawn and what gets built.</p>
           <div className="service-planning-grid">
             <article><h3>Licensed</h3><p>California contractor license #{business.license}, {business.licenseClass}. <a href={business.licenseUrl} target="_blank" rel="noopener noreferrer">Verify the license with the CSLB</a>.</p></article>
             <article><h3>Bonded</h3><p>A $25,000 contractor&apos;s bond is on file with the California Contractors State License Board.</p></article>
@@ -220,6 +222,15 @@ export default async function ServicePage({ params }: PageProps) {
           </div>
         </section>
 
+        <section className="related-services" id="service-areas" aria-labelledby="service-cities-title">
+          <p className="eyebrow">Where we work</p>
+          <h2 id="service-cities-title">{service.title} across the South Bay</h2>
+          <p>FORMA takes on {lower} projects in San Jose and seven nearby cities. Each city page covers the local housing stock, the permit office and what {lower} involves there.</p>
+          <div>
+            {cities.map((city) => <Link href={`/service-areas/${city.slug}#services`} key={city.slug}>{city.name} remodeling contractor</Link>)}
+          </div>
+        </section>
+
         <section className="related-services">
           <p className="eyebrow">Continue exploring</p>
           <h2>Related remodeling services</h2>
@@ -227,6 +238,7 @@ export default async function ServicePage({ params }: PageProps) {
             {related.map((item) => <Link href={`/services/${item.slug}`} key={item.slug}>{item.title} in San Jose</Link>)}
             <Link href="/service-areas">South Bay service areas</Link>
             <Link href="/remodeling-planning-guide">Home remodeling planning guide</Link>
+            {relatedGuides.map((item) => <Link href={`/guides/${item.slug}`} key={item.slug}>{item.title}</Link>)}
           </div>
         </section>
 

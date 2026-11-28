@@ -49,7 +49,7 @@ export default function ServiceAreasPage() {
             <Link className="button button-primary" href="/#consultation">Book a free consultation</Link>
           </div>
           <figure>
-            <CoverImage src="/images/hero-indoor-outdoor.webp" alt="Design inspiration: a kitchen opening to a California courtyard through wide glass doors" sizes="(max-width: 900px) 100vw, 45vw" priority />
+            <CoverImage src="/images/hero-indoor-outdoor.webp" alt="Kitchen opening to a California courtyard through wide glass doors (design inspiration)" sizes="(max-width: 900px) 100vw, 45vw" priority />
             <figcaption>Based in San Jose · Serving the South Bay</figcaption>
           </figure>
         </section>
