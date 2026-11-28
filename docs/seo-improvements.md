@@ -83,3 +83,38 @@ The 323/408 phone discrepancy was resolved in the November 19 update: the confir
 
 - `node --import ./node_modules/tsx/dist/loader.mjs --test tests/*.test.ts`
 - `npm run build && npx next start -p 3100`, then `node tests/seo-http.mjs http://127.0.0.1:3100 --report` and `python3 tests/seo-crawl.py http://127.0.0.1:3100`
+
+
+## November 28, 2026: SEO report follow-up
+
+Most of the report's schema items (sitewide `GeneralContractor`, `FAQPage`, `BreadcrumbList`, `VideoObject`) were already live from the November 24 change. This update closes the remaining gaps that can be closed in code.
+
+### Implemented
+
+- One primary CTA wording, "Book a free consultation", in the hero, header, mobile menu and footer. The header hides its three secondary links up to 1340px (was 1240px) so the longer button fits on one row.
+- Homepage title `Home Remodeling Contractor San Jose | Design-Build | FORMA` and a shorter description that matches the page.
+- Service meta descriptions carry the CTA inside the first 120 characters. Homepage and service pages have their own Open Graph description; search and Twitter keep the meta description.
+- Homepage service thumbnails have descriptive alt text. Inspiration photos describe the photo first and are still labeled as inspiration.
+- The homepage and San Jose page show the full office address, Unit 1707 included.
+- Triangle linking: each service page links to all eight city pages, to San Jose from its copy and to every guide for that service; each city page links to all guides; each guide links to all eight city pages.
+- City pages: a three-question local FAQ built from that city's own permit office and neighborhood content, with matching `FAQPage` markup. A project gallery and client quote appear only where a real one exists for that city (San Jose today).
+- Service page H2s for timeline, permits, cost and materials are phrased as the questions people search.
+- Guides show a visible author and published/updated dates that match the `Article` markup.
+- The business node carries `hasOfferCatalog` sitewide (moved from a homepage-only node).
+
+### Second pass, same day
+
+- Two new guides: `/guides/remodeling-permits-south-bay-cities` and `/guides/eichler-remodeling-south-bay`. Both are written from the city facts already published in `app/city-content.ts` and are hedged the same way. TODO(owner): review both for accuracy.
+- The testimonial video has a visible transcript under the player, also published in `VideoObject`. It is a machine transcription, lightly edited. TODO(owner): check it against the video, names included.
+- A city page whose city has a completed project uses a real project photo in its hero (San Jose today).
+- The homepage links to every guide.
+- The sitemap carries `lastmod` for every page (`contentUpdated` in `app/sitemap.ts`; update it when service, city or hub pages change).
+- `/llms.txt` summarizes the business, services, cities and guides for AI assistants.
+
+Lighthouse was not run in this environment. A local check of the mobile homepage showed no layout shift; field Core Web Vitals should be read from Search Console or PageSpeed Insights after deployment.
+
+### Still needs the owner
+
+- Dollar price ranges for service pages and cost guides (`priceRange` in `app/service-content.ts` and `app/guide-content.ts`).
+- A project and a review from each of the seven other cities; fuller case studies with scope, duration and budget (`app/proof.ts`).
+- Google Business Profile URL and business hours (`app/business.ts`).

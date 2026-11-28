@@ -4,15 +4,18 @@ import { siteUrl } from "./business";
 import { projects, reviews, type Project, type ProjectVideo, type Review } from "./proof";
 
 /** Which items a page shows: one service's, the homepage highlights, or everything. */
-type Scope = { service?: string; all?: boolean };
+type Scope = { service?: string; city?: string; all?: boolean };
 
-function photosFor(project: Project, { service, all }: Scope) {
+function photosFor(project: Project, { service, city, all }: Scope) {
   if (all) return project.photos;
+  if (city) return project.city === city ? project.photos.filter((photo) => photo.featured) : [];
   return project.photos.filter((photo) => (service ? photo.service === service : photo.featured));
 }
 
-function reviewsFor({ service, all }: Scope): Review[] {
+function reviewsFor({ service, city, all }: Scope): Review[] {
   if (all) return reviews;
+  // Only reviews whose client has publicly named the city.
+  if (city) return reviews.filter((review) => review.city === city);
   return reviews.filter((review) => (service ? review.services?.includes(service) : review.featured));
 }
 
@@ -28,17 +31,23 @@ export function TestimonialVideo({ video }: { video: ProjectVideo }) {
         <a href={video.src}>Watch the video: {video.title}</a>
       </video>
       <figcaption>{video.title} · 2 min</figcaption>
+      {video.transcript && (
+        <details className="proof-transcript">
+          <summary>Read the video transcript</summary>
+          <p>{video.transcript}</p>
+        </details>
+      )}
     </figure>
   );
 }
 
 /**
- * Real project gallery. A service page shows that service's photos, the homepage shows the
- * featured photos, and the projects page shows everything. Renders nothing when empty.
+ * Real project gallery. A service page shows that service's photos, a city page shows the
+ * featured photos of projects in that city, the homepage shows the featured photos, and the projects page shows everything. Renders nothing when empty.
  */
-export function ProjectGallerySection({ service, all, heading, moreLink = false }: Scope & { heading: string; moreLink?: boolean }) {
+export function ProjectGallerySection({ service, city, all, heading, moreLink = false }: Scope & { heading: string; moreLink?: boolean }) {
   const items = projects
-    .map((project) => ({ project, photos: photosFor(project, { service, all }) }))
+    .map((project) => ({ project, photos: photosFor(project, { service, city, all }) }))
     .filter((item) => item.photos.length > 0);
   if (!items.length) return null;
   return (
@@ -74,8 +83,8 @@ function groupByClient(items: Review[]): Review[][] {
 }
 
 /** Real client testimonials, with the video where one exists. Renders nothing when empty. */
-export function ReviewsSection({ service, all, heading, withVideo = false, moreLink = false }: Scope & { heading: string; withVideo?: boolean; moreLink?: boolean }) {
-  const items = reviewsFor({ service, all });
+export function ReviewsSection({ service, city, all, heading, withVideo = false, moreLink = false }: Scope & { heading: string; withVideo?: boolean; moreLink?: boolean }) {
+  const items = reviewsFor({ service, city, all });
   if (!items.length) return null;
   const video = withVideo ? projects.find((project) => project.video)?.video : undefined;
   return (
@@ -111,6 +120,7 @@ export function videoSchema(pageUrl: string) {
       contentUrl: `${siteUrl}${project.video!.src}`,
       uploadDate: project.video!.uploadDate,
       duration: project.video!.duration,
+      ...(project.video!.transcript ? { transcript: project.video!.transcript } : {}),
     }));
 }
 

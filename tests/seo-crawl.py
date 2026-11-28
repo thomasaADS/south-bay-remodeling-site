@@ -31,7 +31,7 @@ class Page(HTMLParser):
 
 sitemap = ET.fromstring(urlopen(base + '/sitemap.xml', timeout=30).read())
 paths = [urlparse(node.text).path or '/' for node in sitemap.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
-assert len(paths) == 24, (len(paths), paths)
+assert len(paths) == 26, (len(paths), paths)
 assert not any(path in NOINDEX for path in paths), 'noindex pages must not be in the sitemap'
 pages = {}
 for path in paths + NOINDEX:

@@ -22,7 +22,7 @@ export const cityContent: Record<string, CityContent> = {
   "san-jose": {
     metaDescription: "Licensed home remodeling contractor in San Jose, CA (CSLB #1162108). Kitchens, baths, additions and ADUs from our downtown office. Free consultation.",
     intro: [
-      "San Jose is home. FORMA Design + Build works from 360 S Market St in downtown San Jose, and it is the largest and most varied city we work in: about a million residents, with houses that range from 1890s Victorians near downtown to hillside homes finished in the last decade.",
+      "San Jose is home. FORMA Design + Build works from 360 S Market St, Unit 1707, in downtown San Jose, and it is the largest and most varied city we work in: about a million residents, with houses that range from 1890s Victorians near downtown to hillside homes finished in the last decade.",
       "That variety is why a remodeling plan in San Jose starts with the specific house. A bungalow on a narrow Willow Glen lot and a ranch home on a wide Almaden Valley lot have different structures, different utilities and different options.",
     ],
     housing: {

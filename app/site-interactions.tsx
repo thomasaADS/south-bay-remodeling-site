@@ -58,7 +58,7 @@ export function Navigation() {
         ))}
       </nav>
       <Link className="header-contact" href="/#consultation" onClick={closeMenu}>
-        Start a project
+        Book a free consultation
       </Link>
       <details
         className="mobile-menu"
@@ -92,7 +92,7 @@ export function Navigation() {
             Instagram
           </a>
           <Link href="/#consultation" onClick={closeMenu}>
-            Start a project
+            Book a free consultation
           </Link>
         </nav>
       </details>

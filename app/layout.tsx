@@ -5,6 +5,7 @@ import { MarketingEvents } from "./marketing-events";
 import { QuickContact } from "./quick-contact";
 import { businessGraph } from "./business";
 import { serializeJsonLd } from "./seo";
+import { services } from "./site-data";
 
 const siteUrl = "https://formadpb.com";
 const googleTagManagerId = "GTM-T3WRGP6K";
@@ -29,8 +30,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        {/* Sitewide GeneralContractor + WebSite structured data. */}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(businessGraph()) }} />
+        {/* Sitewide GeneralContractor (with its service catalog) + WebSite structured data. */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(businessGraph(services)) }} />
       </head>
       <body>
         <a className="skip-link" href="#main-content">Skip to content</a>

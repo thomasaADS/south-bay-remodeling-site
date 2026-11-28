@@ -53,7 +53,7 @@ const indexable = { index: true, follow: true, googleBot: { index: true, follow:
 const noindexFollow = { index: false, follow: true, googleBot: { index: false, follow: true } };
 
 /** Every page gets a self-referencing canonical on the non-www https origin. */
-export function pageMetadata(title: string, description: string, path: string, options: { image?: string; noindex?: boolean; type?: "website" | "article" } = {}): Metadata {
+export function pageMetadata(title: string, description: string, path: string, options: { image?: string; noindex?: boolean; type?: "website" | "article"; shareDescription?: string } = {}): Metadata {
   const image = options.image ?? defaultShareImage;
   return {
     title: { absolute: title },
@@ -63,7 +63,8 @@ export function pageMetadata(title: string, description: string, path: string, o
     openGraph: {
       type: options.type ?? "website",
       title,
-      description,
+      // Link previews can carry their own wording; search and Twitter keep the meta description.
+      description: options.shareDescription ?? description,
       url: `${siteUrl}${path === "/" ? "" : path}`,
       siteName: business.name,
       locale: "en_US",

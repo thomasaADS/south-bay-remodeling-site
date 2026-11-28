@@ -10,7 +10,7 @@ const origin = 'https://formadpb.com';
 
 const services = ['kitchen-remodeling', 'bathroom-remodeling', 'home-additions', 'landscaping', 'interior-exterior-painting'];
 const cities = ['san-jose', 'fremont', 'santa-clara', 'palo-alto', 'milpitas', 'sunnyvale', 'saratoga', 'los-gatos'];
-const guides = ['bathroom-remodel-cost-san-jose', 'kitchen-remodel-cost-san-jose', 'home-addition-cost-permits-san-jose', 'adu-rules-san-jose', 'how-long-does-a-remodel-take-bay-area'];
+const guides = ['bathroom-remodel-cost-san-jose', 'kitchen-remodel-cost-san-jose', 'home-addition-cost-permits-san-jose', 'adu-rules-san-jose', 'how-long-does-a-remodel-take-bay-area', 'remodeling-permits-south-bay-cities', 'eichler-remodeling-south-bay'];
 const noindexPaths = ['/privacy-policy', '/terms-of-use'];
 const indexable = ['/', '/projects', '/services', ...services.map((slug) => `/services/${slug}`), '/service-areas', ...cities.map((slug) => `/service-areas/${slug}`), '/remodeling-planning-guide', '/guides', ...guides.map((slug) => `/guides/${slug}`)];
 const paths = [...indexable, ...noindexPaths];
@@ -97,6 +97,7 @@ for (const path of paths) {
   assert.equal(contractor.address.streetAddress, '360 S Market St, Unit 1707');
   assert.equal(contractor.address.postalCode, '95113');
   assert.equal(contractor.areaServed.length, 8);
+  assert.equal(contractor.hasOfferCatalog.itemListElement.length, services.length, `service catalog: ${path}`);
   assert.ok(contractor.geo && contractor.hasCredential && contractor.logo && contractor.image && contractor.telephone && contractor.email);
   assert.equal(ofType('AggregateRating').length + entities.filter((entity) => entity.aggregateRating).length, 0, `no rating without visible reviews: ${path}`);
   assert.equal(ofType('Review').length, 0);
@@ -138,6 +139,11 @@ for (const path of paths) {
     assert.ok(relatedServices.length >= 2 && relatedServices.length <= 3, `related services: ${path}`);
     for (const target of ['/service-areas', '/remodeling-planning-guide']) assert.ok(main.includes(`href="${target}"`), `${target} link: ${path}`);
     assert.match(main, /href="\/guides\/[a-z-]+"/, `guide link: ${path}`);
+    // Triangle linking: every service page links to every city page, and to San Jose from the copy.
+    for (const city of cities) assert.ok(main.includes(`href="/service-areas/${city}#services"`), `service links city ${city}: ${path}`);
+    assert.ok(main.includes('href="/service-areas/san-jose"'), `in-text San Jose link: ${path}`);
+    assert.notEqual(decode(html.match(/<meta property="og:description" content="([^"]+)"/)[1]), description, `own share description: ${path}`);
+    assert.ok(description.indexOf('free consultation') < 120, `CTA within the first 120 characters: ${path}`);
     for (const id of ['scope', 'process', 'timeline', 'permits', 'cost', 'materials', 'why-forma', 'service-questions']) assert.ok(main.includes(`id="${id}"`), `#${id}: ${path}`);
     // Real projects and testimonials show only where they exist; never an empty section.
     const hasProof = ['kitchen-remodeling', 'bathroom-remodeling'].includes(slug);
@@ -148,6 +154,18 @@ for (const path of paths) {
     assert.match(title, /^Home Remodeling Contractor in [A-Za-z ]+, CA \| FORMA$/, `city title: ${path}`);
     assert.ok(wordCount >= 600, `city page words ${wordCount}: ${path}`);
     for (const slug of services) assert.ok(main.includes(`href="/services/${slug}"`), `city links to ${slug}: ${path}`);
+    // Triangle linking: every city page links to the guides.
+    for (const slug of guides) assert.ok(main.includes(`href="/guides/${slug}"`), `city links guide ${slug}: ${path}`);
+    // Local FAQ: schema is built from the questions visible on the page, and only those.
+    const [faq] = ofType('FAQPage');
+    const visibleQuestions = [...main.matchAll(/<summary>(.*?)<b /g)].map((match) => decode(match[1].replace(/<!-- -->/g, '')));
+    assert.ok(visibleQuestions.length >= 3, `local FAQs: ${path}`);
+    assert.deepEqual(faq.mainEntity.map((item) => item.name), visibleQuestions, `FAQ schema matches visible FAQs: ${path}`);
+    for (const item of faq.mainEntity) assert.ok(textOf(main).includes(item.acceptedAnswer.text), `FAQ answer visible: ${path}`);
+    // Local proof only where a real project or client from that city exists; never an empty section.
+    const hasLocalProof = path === '/service-areas/san-jose';
+    assert.equal(main.includes('id="projects-gallery"'), hasLocalProof, `local project: ${path}`);
+    assert.equal(main.includes('id="reviews"'), hasLocalProof, `local review: ${path}`);
   }
   if (path === '/service-areas' || path === '/') {
     for (const slug of cities) assert.ok(html.includes(`href="/service-areas/${slug}"`), `city card link ${slug}: ${path}`);
@@ -158,15 +176,20 @@ for (const path of paths) {
     assert.doesNotMatch(main, /not completed FORMA projects/, 'home gallery uses real photos');
     assert.ok(main.includes('href="/projects"'), 'home links to the projects page');
     assert.doesNotMatch(html, /Blossom Hill/i, 'client street address is never published');
-    assert.equal(title, 'Home Remodeling Contractor in San Jose | FORMA');
+    assert.equal(title, 'Home Remodeling Contractor San Jose | Design-Build | FORMA');
+    assert.ok(title.length <= 60, `home title ${title.length}`);
+    assert.ok(main.includes('>Book a free consultation<') && !/Start (a|your) project/i.test(html), 'one primary CTA wording');
     assert.ok(description.length <= 150, `home description ${description.length}`);
     for (const slug of services) assert.ok(main.slice(main.indexOf('id="services"')).includes(`href="/services/${slug}"`), `home services section links ${slug}`);
+    for (const slug of guides) assert.ok(main.includes(`href="/guides/${slug}"`), `home links guide ${slug}`);
   }
   if (path === '/' || path === '/projects') {
     // The testimonial video is visible, lazy (no preload) and described in schema.
     assert.match(main, /<video[^>]*preload="none"[^>]*poster="[^"]+\.webp"/, `lazy video with poster: ${path}`);
     const [video] = ofType('VideoObject');
     assert.ok(video && video.contentUrl.endsWith('.mp4') && video.thumbnailUrl && video.uploadDate && video.duration, `VideoObject: ${path}`);
+    // The transcript in schema is the transcript a visitor can open under the player.
+    assert.ok(video.transcript.length > 500 && textOf(main).includes(video.transcript), `visible video transcript: ${path}`);
     assert.equal((await fetch(base + new URL(video.contentUrl).pathname, { method: 'HEAD' })).status, 200, 'video file is served');
   }
   if (path === '/projects') {
@@ -183,6 +206,11 @@ for (const path of paths) {
   if (/^\/guides\/./.test(path)) {
     assert.equal(ofType('Article').length, 1, `Article: ${path}`);
     assert.match(main, /href="\/services\/[a-z-]+"/, `guide links to a service: ${path}`);
+    for (const city of cities) assert.ok(main.includes(`href="/service-areas/${city}"`), `guide links city ${city}: ${path}`);
+    // Visible author and dates that match the Article schema.
+    const [article] = ofType('Article');
+    assert.ok(main.includes(`<time dateTime="${article.datePublished}"`) || main.includes(`<time datetime="${article.datePublished}"`), `visible publish date: ${path}`);
+    assert.match(main, /class="guide-byline">By (<!-- -->)?FORMA Design \+ Build/, `visible author: ${path}`);
   }
   // Footer on every page links every service and every city.
   const footer = html.slice(html.indexOf('<footer'));
@@ -215,6 +243,12 @@ for (const path of ['/services/not-a-real-service', '/service-areas/not-a-city',
   for (const slug of services) assert.ok(html.includes(`/services/${slug}`), `404 links ${slug}: ${path}`);
   assert.ok(html.includes('We could not find that page.'), `custom 404 content: ${path}`);
 }
+
+// Plain-text site summary for AI assistants lists every service, city and guide.
+const llms = await fetch(base + '/llms.txt');
+assert.equal(llms.status, 200, 'llms.txt');
+const llmsText = await llms.text();
+for (const target of [...services.map((slug) => `/services/${slug}`), ...cities.map((slug) => `/service-areas/${slug}`), ...guides.map((slug) => `/guides/${slug}`)]) assert.ok(llmsText.includes(origin + target), `llms.txt lists ${target}`);
 
 if (process.argv.includes('--report')) for (const row of report) console.log(`${row.path}\n  title (${row.title.length}): ${row.title}\n  description (${row.description.length}): ${row.description}`);
 console.log(`SEO checks passed: ${paths.length} pages (${indexable.length} indexable, ${noindexPaths.length} noindex), canonicals, sitemap/robots, headings, images, JSON-LD, internal links, 301 www redirects, retired-service redirect and custom 404.`);

@@ -4,7 +4,10 @@ import { notFound } from "next/navigation";
 import { business, businessId, siteUrl } from "../../business";
 import { cityContent } from "../../city-content";
 import { CoverImage } from "../../cover-image";
-import { breadcrumbSchema, pageMetadata, serializeJsonLd, webPageSchema } from "../../seo";
+import { guides } from "../../guide-content";
+import { projects } from "../../proof";
+import { ProjectGallerySection, ReviewsSection } from "../../proof-sections";
+import { breadcrumbSchema, faqSchema, pageMetadata, serializeJsonLd, webPageSchema } from "../../seo";
 import { Navigation } from "../../site-interactions";
 import { SeoFooter } from "../../seo-footer";
 import { cities, services } from "../../site-data";
@@ -40,6 +43,15 @@ export default async function CityPage({ params }: PageProps) {
   const pageUrl = `${siteUrl}${path}`;
   const title = cityTitle(city.name);
   const otherCities = cities.filter((item) => item.slug !== city.slug);
+  // A real completed-project photo from this city when one exists; otherwise labeled inspiration.
+  const localPhoto = projects.find((project) => project.city === city.name)?.photos.find((photo) => photo.featured);
+  // Local questions answered from this city's own content (permit office, neighborhoods) and the
+  // business record. The same text is shown on the page and published as FAQPage.
+  const localQuestions = [
+    { question: `Who issues remodeling permits in ${city.name}?`, answer: `${content.permits.office}, ${content.permits.address}. ${content.permits.paragraphs[0]}` },
+    { question: `Which ${city.name} neighborhoods does FORMA work in?`, answer: `${content.neighborhoods.text} Neighborhoods include ${content.neighborhoods.names.join(", ")}.` },
+    { question: `Is FORMA licensed to remodel homes in ${city.name}?`, answer: `Yes. ${business.name} holds California contractor license #${business.license} (${business.licenseClass}), which is valid statewide, including ${city.name}. The company is bonded and carries general liability and workers' compensation coverage.` },
+  ];
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -60,6 +72,7 @@ export default async function CityPage({ params }: PageProps) {
         { name: "Service Areas", path: "/service-areas" },
         { name: city.name, path },
       ]),
+      faqSchema(pageUrl, localQuestions),
     ],
   };
 
@@ -79,10 +92,14 @@ export default async function CityPage({ params }: PageProps) {
             <Link className="button button-primary" href="/#consultation">Book a free consultation</Link>
           </div>
           <figure>
-            <CoverImage src="/images/hero-indoor-outdoor.webp" alt="Design inspiration: a kitchen opening to a California courtyard through wide glass doors" sizes="(max-width: 900px) 100vw, 45vw" priority />
-            <figcaption>Design inspiration shown · Not a completed FORMA project</figcaption>
+            <CoverImage src={localPhoto?.src ?? "/images/hero-indoor-outdoor.webp"} alt={localPhoto?.alt ?? "Kitchen opening to a California courtyard through wide glass doors (design inspiration)"} sizes="(max-width: 900px) 100vw, 45vw" priority />
+            <figcaption>{localPhoto ? `Completed FORMA project · ${city.name}, CA` : "Design inspiration shown · Not a completed FORMA project"}</figcaption>
           </figure>
         </section>
+
+        {/* Real local proof: completed projects and client words from this city only. Hidden when there are none (app/proof.ts). */}
+        <ProjectGallerySection city={city.name} heading={`A completed FORMA remodel in ${city.name}`} moreLink />
+        <ReviewsSection city={city.name} heading={`What a ${city.name} client says`} />
 
         <section className="service-planning" aria-labelledby="housing-title">
           <p className="eyebrow">Remodeling in {city.name}</p>
@@ -123,6 +140,24 @@ export default async function CityPage({ params }: PageProps) {
           <h2 id="neighborhoods-title">{city.name} neighborhoods we serve</h2>
           <p>{content.neighborhoods.text}</p>
           <ul>{content.neighborhoods.names.map((name) => <li key={name}>{name}</li>)}</ul>
+        </section>
+
+        <section className="detail-faq" id="local-questions">
+          <div><p className="eyebrow">Local answers</p><h2>Remodeling in {city.name}: common questions</h2></div>
+          <div>
+            {localQuestions.map((item) => (
+              <details key={item.question}><summary>{item.question}<b aria-hidden="true">+</b></summary><p>{item.answer}</p></details>
+            ))}
+          </div>
+        </section>
+
+        <section className="related-services" id="guides">
+          <p className="eyebrow">Cost, permits and timelines</p>
+          <h2>Remodeling cost, permit and timeline guides</h2>
+          <div>
+            {guides.map((guide) => <Link href={`/guides/${guide.slug}`} key={guide.slug}>{guide.title}</Link>)}
+            <Link href="/guides">All remodeling guides</Link>
+          </div>
         </section>
 
         <section className="related-services">

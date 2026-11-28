@@ -50,7 +50,7 @@ export const areaServedSchema = serviceAreaNames.map((name) => ({
 }));
 
 /** Sitewide GeneralContractor + WebSite graph, rendered once in the root layout <head>. */
-export function businessGraph() {
+export function businessGraph(catalog: { title: string; slug: string }[] = []) {
   const sameAs = [business.instagram, business.googleBusinessProfileUrl].filter(Boolean);
   return {
     "@context": "https://schema.org",
@@ -85,6 +85,25 @@ export function businessGraph() {
           : {}),
         areaServed: areaServedSchema,
         sameAs,
+        ...(catalog.length
+          ? {
+              hasOfferCatalog: {
+                "@type": "OfferCatalog",
+                "@id": `${siteUrl}/#services`,
+                name: "Residential remodeling and construction services",
+                itemListElement: catalog.map((service) => ({
+                  "@type": "Offer",
+                  itemOffered: {
+                    "@type": "Service",
+                    "@id": `${siteUrl}/services/${service.slug}#service`,
+                    name: service.title,
+                    url: `${siteUrl}/services/${service.slug}`,
+                    provider: { "@id": businessId },
+                  },
+                })),
+              },
+            }
+          : {}),
         hasCredential: {
           "@type": "EducationalOccupationalCredential",
           name: `California Contractor License #${business.license} (${business.licenseClass})`,

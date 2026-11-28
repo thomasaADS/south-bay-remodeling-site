@@ -7,9 +7,11 @@ import { RichText } from "../../rich-text";
 import { breadcrumbSchema, pageMetadata, serializeJsonLd, webPageSchema } from "../../seo";
 import { Navigation } from "../../site-interactions";
 import { SeoFooter } from "../../seo-footer";
-import { services } from "../../site-data";
+import { cities, services } from "../../site-data";
 
 type PageProps = { params: Promise<{ slug: string }> };
+
+const formatDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 
 // Unknown slugs get the static custom 404 page (a real 404 status with full HTML).
 export const dynamicParams = false;
@@ -72,6 +74,11 @@ export default async function GuidePage({ params }: PageProps) {
         <header>
           <p className="eyebrow">FORMA remodeling guides</p>
           <h1>{guide.title}</h1>
+          <p className="guide-byline">
+            By {business.name}, licensed general contractor (<a href={business.licenseUrl} target="_blank" rel="noopener noreferrer">CSLB #{business.license}</a>)
+            {" · "}Published <time dateTime={guide.datePublished}>{formatDate(guide.datePublished)}</time>
+            {" · "}Updated <time dateTime={guide.dateModified}>{formatDate(guide.dateModified)}</time>
+          </p>
           {guide.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           {/* TODO(owner): set `priceRange` for this article in app/guide-content.ts to show a real range here. */}
           {guide.priceRange && <p><strong>Typical range:</strong> {guide.priceRange}</p>}
@@ -92,6 +99,13 @@ export default async function GuidePage({ params }: PageProps) {
           <h2>Talk to a licensed San Jose contractor</h2>
           <p>{business.name} holds California contractor license #{business.license} ({business.licenseClass}) and serves San Jose and the South Bay. A first consultation is free.</p>
           <Link className="button button-primary" href="/#consultation">Book a free consultation</Link>
+        </section>
+        <section>
+          <h2>Where FORMA works</h2>
+          <p>Permit offices, review steps and housing stock differ from city to city. See what applies where you live:</p>
+          <ul>
+            {cities.map((city) => <li key={city.slug}><Link href={`/service-areas/${city.slug}`}>Home remodeling in {city.name}</Link></li>)}
+          </ul>
         </section>
         <section>
           <h2>More remodeling guides</h2>
