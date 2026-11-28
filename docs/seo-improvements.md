@@ -102,9 +102,19 @@ Most of the report's schema items (sitewide `GeneralContractor`, `FAQPage`, `Bre
 - Guides show a visible author and published/updated dates that match the `Article` markup.
 - The business node carries `hasOfferCatalog` sitewide (moved from a homepage-only node).
 
+### Second pass, same day
+
+- Two new guides: `/guides/remodeling-permits-south-bay-cities` and `/guides/eichler-remodeling-south-bay`. Both are written from the city facts already published in `app/city-content.ts` and are hedged the same way. TODO(owner): review both for accuracy.
+- The testimonial video has a visible transcript under the player, also published in `VideoObject`. It is a machine transcription, lightly edited. TODO(owner): check it against the video, names included.
+- A city page whose city has a completed project uses a real project photo in its hero (San Jose today).
+- The homepage links to every guide.
+- The sitemap carries `lastmod` for every page (`contentUpdated` in `app/sitemap.ts`; update it when service, city or hub pages change).
+- `/llms.txt` summarizes the business, services, cities and guides for AI assistants.
+
+Lighthouse was not run in this environment. A local check of the mobile homepage showed no layout shift; field Core Web Vitals should be read from Search Console or PageSpeed Insights after deployment.
+
 ### Still needs the owner
 
 - Dollar price ranges for service pages and cost guides (`priceRange` in `app/service-content.ts` and `app/guide-content.ts`).
 - A project and a review from each of the seven other cities; fuller case studies with scope, duration and budget (`app/proof.ts`).
-- A transcript of the testimonial video for `VideoObject`.
 - Google Business Profile URL and business hours (`app/business.ts`).

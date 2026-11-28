@@ -130,13 +130,15 @@ test("city pages: eight cities, 600+ unique words each, every service linked", (
   }
 });
 
-test("guides: five articles, each linking to its service page", () => {
+test("guides: seven articles, each linking to its service page", () => {
   assert.deepEqual(guides.map((guide) => guide.title), [
     "Bathroom Remodel Cost in San Jose (2026)",
     "Kitchen Remodel Cost in San Jose (2026)",
     "Home Addition Cost and Permits in San Jose",
     "ADU Rules in San Jose: What Homeowners Need to Know",
     "How Long Does a Remodel Take in the Bay Area",
+    "Remodeling Permits in the South Bay: A City-by-City Guide",
+    "Remodeling an Eichler Home in the South Bay",
   ]);
   const slugs = new Set<string>();
   for (const guide of guides) {

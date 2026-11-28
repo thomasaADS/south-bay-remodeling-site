@@ -5,6 +5,7 @@ import { business, businessId, siteUrl } from "../../business";
 import { cityContent } from "../../city-content";
 import { CoverImage } from "../../cover-image";
 import { guides } from "../../guide-content";
+import { projects } from "../../proof";
 import { ProjectGallerySection, ReviewsSection } from "../../proof-sections";
 import { breadcrumbSchema, faqSchema, pageMetadata, serializeJsonLd, webPageSchema } from "../../seo";
 import { Navigation } from "../../site-interactions";
@@ -42,6 +43,8 @@ export default async function CityPage({ params }: PageProps) {
   const pageUrl = `${siteUrl}${path}`;
   const title = cityTitle(city.name);
   const otherCities = cities.filter((item) => item.slug !== city.slug);
+  // A real completed-project photo from this city when one exists; otherwise labeled inspiration.
+  const localPhoto = projects.find((project) => project.city === city.name)?.photos.find((photo) => photo.featured);
   // Local questions answered from this city's own content (permit office, neighborhoods) and the
   // business record. The same text is shown on the page and published as FAQPage.
   const localQuestions = [
@@ -89,8 +92,8 @@ export default async function CityPage({ params }: PageProps) {
             <Link className="button button-primary" href="/#consultation">Book a free consultation</Link>
           </div>
           <figure>
-            <CoverImage src="/images/hero-indoor-outdoor.webp" alt="Kitchen opening to a California courtyard through wide glass doors (design inspiration)" sizes="(max-width: 900px) 100vw, 45vw" priority />
-            <figcaption>Design inspiration shown · Not a completed FORMA project</figcaption>
+            <CoverImage src={localPhoto?.src ?? "/images/hero-indoor-outdoor.webp"} alt={localPhoto?.alt ?? "Kitchen opening to a California courtyard through wide glass doors (design inspiration)"} sizes="(max-width: 900px) 100vw, 45vw" priority />
+            <figcaption>{localPhoto ? `Completed FORMA project · ${city.name}, CA` : "Design inspiration shown · Not a completed FORMA project"}</figcaption>
           </figure>
         </section>
 

@@ -31,6 +31,12 @@ export function TestimonialVideo({ video }: { video: ProjectVideo }) {
         <a href={video.src}>Watch the video: {video.title}</a>
       </video>
       <figcaption>{video.title} · 2 min</figcaption>
+      {video.transcript && (
+        <details className="proof-transcript">
+          <summary>Read the video transcript</summary>
+          <p>{video.transcript}</p>
+        </details>
+      )}
     </figure>
   );
 }
@@ -114,6 +120,7 @@ export function videoSchema(pageUrl: string) {
       contentUrl: `${siteUrl}${project.video!.src}`,
       uploadDate: project.video!.uploadDate,
       duration: project.video!.duration,
+      ...(project.video!.transcript ? { transcript: project.video!.transcript } : {}),
     }));
 }
 

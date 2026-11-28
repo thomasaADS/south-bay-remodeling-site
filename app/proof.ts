@@ -109,6 +109,8 @@ export type ProjectVideo = {
   duration: string;
   /** ISO date. */
   uploadDate: string;
+  /** What is said in the video, shown under the player and published in VideoObject. */
+  transcript?: string;
 };
 
 export type Project = {
@@ -142,6 +144,9 @@ export const projects: Project[] = [
       duration: "PT2M18S",
       // TODO(owner): confirm the date. Taken from the project folder name (04.01.2025).
       uploadDate: "2025-04-01",
+      // Machine transcription of the video's audio, lightly edited for readability.
+      // TODO(owner): check it against the video, especially the names, before promoting the page.
+      transcript: "Hi, my name is Ashwani and this is Chitvan. We live in San Jose, California. It's been many months now since we've been doing major renovation in our home with Eddie, and it's been a great journey for us. We contacted a number of companies; Eddie's was one of those. The human aspect, the connection part that developed with Eddie was the most important deciding factor for us. He came across during our initial meetings as not pushing sales, listening to us, understanding what we want to do and being true, authentic self. So that was the best thing. The thing that I like most about Eddie is that he is very proactive in his approach. He takes accountability. He was always available. No matter what time of day we would call him, we text him, he would answer. We call him late at night, he would answer. He's done a great job. He was here every single day taking care of what happened throughout the day, any issues we are facing. So that was something which was really important for us. There is a saying, the customer is always right. That's the talk. Eddie walks that talk. He truly embodies that principle from the beginning. He made us feel comfortable that if he had any challenges or he needed something additional, he always put us first and our needs first. No matter what the issue is, we'll solve it together. It was a holistic experience all the way from the design side of things, the ideation, to execution. We had multiple people in different roles, like designers, people who were overseeing the project and of course the construction crew. We worked with a couple of construction crews and both of them were really good. They were experts in what they do. Eddie made sure that the best people who work on bathrooms work on our bathrooms, the people who do kitchens really well work on our kitchen. That's the part we really liked. He optimized his crew around our needs. And the crew is very professional overall. They would come on time. When they knew that the work was behind schedule, they would go extra hours. They would clean up. They would cover things. No issues at all. We have gotten some excellent reviews from our friends on the end result, who have been with us in our old house, and they see complete transformation. To see their eyes light up is just magical. I'm so happy and so grateful that we went with Eddie for this big project of ours. My dream kitchen is done the way I wanted. Thank you, Eddie.",
     },
     photos: [
       { src: `${dir}/san-jose-kitchen-remodel-island.webp`, width: 1600, height: 1067, service: "kitchen-remodeling", featured: true, caption: "Kitchen with island", alt: "Kitchen remodel in San Jose with wood-tone shaker cabinets, a large island with a backlit stone countertop and a ring pendant light" },

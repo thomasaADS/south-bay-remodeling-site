@@ -3485,6 +3485,9 @@ h2 {
 /* Client video testimonial and links to the projects page. */
 .proof-video { margin: 30px 0 0; max-width: 960px; }
 .proof-video video { aspect-ratio: 16 / 9; background: var(--dark-green); display: block; height: auto; width: 100%; }
+.proof-transcript { margin-top: 12px; }
+.proof-transcript summary { cursor: pointer; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.proof-transcript p { color: var(--muted); margin-top: 12px; }
 .proof-video figcaption { color: var(--muted); font-size: 0.875rem; padding-top: 8px; }
 .proof-video + .proof-grid { margin-top: 44px; }
 .proof-more { margin-top: 30px; }

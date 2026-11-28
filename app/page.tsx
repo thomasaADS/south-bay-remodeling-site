@@ -8,6 +8,7 @@ import { ConsultationForm } from "./consultation-form";
 import { ReviewsSection, reviewSchema, videoSchema } from "./proof-sections";
 import { GoogleReviews } from "./google-reviews";
 import { SeoFooter } from "./seo-footer";
+import { guides } from "./guide-content";
 import { cities, faqs, services } from "./site-data";
 import { defaultShareImage, siteUrl, serializeJsonLd, webPageSchema } from "./seo";
 
@@ -412,6 +413,15 @@ export default function Home() {
                 <Link href={`/service-areas/${city.slug}`}>Remodeling in {city.name}</Link>
               </article>
             ))}
+          </div>
+        </section>
+
+        <section className="related-services" id="guides" aria-labelledby="home-guides-title">
+          <p className="eyebrow">Cost, permits and timelines</p>
+          <h2 id="home-guides-title">Remodeling guides for South Bay homeowners</h2>
+          <div>
+            {guides.map((guide) => <Link href={`/guides/${guide.slug}`} key={guide.slug}>{guide.title}</Link>)}
+            <Link href="/remodeling-planning-guide">Home remodeling planning guide</Link>
           </div>
         </section>
 

@@ -400,4 +400,207 @@ export const guides: Guide[] = [
       },
     ],
   },
+  {
+    "slug": "remodeling-permits-south-bay-cities",
+    "title": "Remodeling Permits in the South Bay: A City-by-City Guide",
+    "seoTitle": "Remodeling Permits by South Bay City | FORMA",
+    "metaDescription": "Where to get a remodeling permit in San Jose, Fremont, Santa Clara, Palo Alto, Milpitas, Sunnyvale, Saratoga and Los Gatos, and what each city reviews.",
+    "summary": "Which office issues permits in each of eight South Bay cities, and the local review step that most often surprises homeowners.",
+    "service": "home-additions",
+    "serviceAnchor": "home additions in San Jose",
+    "datePublished": "2026-11-28",
+    "dateModified": "2026-11-28",
+    "intro": [
+      "California has one building code, but every city runs its own permit counter, its own planning rules and its own review steps. A kitchen remodel that is routine in one South Bay city can pick up a design review, a tree report or a utility coordination step ten minutes away.",
+      "This guide lists the permitting office in each of the eight cities FORMA serves and the local layer that most often changes a project. It is a starting point, not a ruling: requirements change, and the department for your address has the final word."
+    ],
+    "priceRange": null,
+    "sections": [
+      {
+        "id": "what-needs-a-permit",
+        "heading": "What usually needs a permit",
+        "paragraphs": [
+          "Across these cities the broad pattern is the same. Finish work such as paint, flooring and like-for-like cabinet or countertop replacement generally does not need a building permit. Work that adds or moves plumbing, gas, electrical circuits, ducting or walls generally does, and anything that adds floor area always does.",
+          "Additions carry the most review, because they bring in zoning as well as the building code: setbacks, lot coverage, floor area and height. If you are planning one, see how FORMA handles [home additions in San Jose](/services/home-additions) from feasibility through final inspection."
+        ],
+        "list": [
+          "Usually no permit: painting, flooring, cabinets and counters replaced in place.",
+          "Usually a permit: new circuits, relocated plumbing or gas, new ducting, wall changes, window size changes.",
+          "Always a permit with plan review: room additions, second stories and ADUs."
+        ]
+      },
+      {
+        "id": "jurisdiction",
+        "heading": "First, confirm who your city actually is",
+        "paragraphs": [
+          "A mailing address does not settle jurisdiction. Some San Jose addresses sit in unincorporated pockets where Santa Clara County is the permitting agency, and plenty of Los Gatos addresses are in Monte Sereno, San Jose or the county. Check the parcel with the city or county before relying on any rule in this guide."
+        ]
+      },
+      {
+        "id": "san-jose",
+        "heading": "San Jose permits",
+        "paragraphs": [
+          "The Building Division at City Hall, 200 E Santa Clara St, issues permits, and the SJPermits online portal handles applications, including online permits for some simple residential scopes. Structural changes and added floor area go to plan review.",
+          "The local layer: larger additions can also need a Single-Family House Permit from the Planning Division, for example when the house would exceed a floor area ratio of 0.45 or rise above two stories or 30 feet. Conservation areas and historic districts add review of exterior changes.",
+          "More detail: [home remodeling in San Jose](/service-areas/san-jose)."
+        ]
+      },
+      {
+        "id": "fremont",
+        "heading": "Fremont permits",
+        "paragraphs": [
+          "Fremont's Building and Safety Division works from the Development Services Center at 39550 Liberty St and takes applications online. Interior remodels without structural work tend to move quickly; additions and second stories get full plan check.",
+          "The local layer: historical overlay districts in parts of Niles and Mission San Jose, hill-area restrictions east of Mission Boulevard, and possible geologic reports near the Hayward Fault trace.",
+          "More detail: [home remodeling in Fremont](/service-areas/fremont)."
+        ]
+      },
+      {
+        "id": "santa-clara",
+        "heading": "Santa Clara permits",
+        "paragraphs": [
+          "The Building Division issues permits through the Permit Center at City Hall, 1500 Warburton Ave, with online application for most residential work.",
+          "The local layer is the utility. Electricity comes from Silicon Valley Power, which the city owns, so a service upgrade for an induction range, heat pump or ADU is coordinated with that utility and not PG&E. Homes on the Historic Resources Inventory need exterior changes reviewed first.",
+          "More detail: [home remodeling in Santa Clara](/service-areas/santa-clara)."
+        ]
+      },
+      {
+        "id": "palo-alto",
+        "heading": "Palo Alto permits",
+        "paragraphs": [
+          "Permits go through the Development Center at 285 Hamilton Ave. The city also owns its electric, gas and water utilities, so service changes are coordinated with City of Palo Alto Utilities.",
+          "The local layer: second-story additions in single-family zones go through Individual Review, some Eichler tracts have single-story overlay zoning, and substantial remodels in the mapped flood zone east of Middlefield Road must meet flood-protection requirements.",
+          "More detail: [home remodeling in Palo Alto](/service-areas/palo-alto)."
+        ]
+      },
+      {
+        "id": "milpitas",
+        "heading": "Milpitas permits",
+        "paragraphs": [
+          "The Building Safety and Housing Department at City Hall, 455 E Calaveras Blvd, issues permits and accepts online submittals. Interior remodels that leave the structure alone are generally handled directly.",
+          "The local layer: hillside properties get added planning review for additions and grading, and townhome or condominium owners usually need their association's approval before exterior or structural work is finalized.",
+          "More detail: [home remodeling in Milpitas](/service-areas/milpitas)."
+        ]
+      },
+      {
+        "id": "sunnyvale",
+        "heading": "Sunnyvale permits",
+        "paragraphs": [
+          "Sunnyvale's One-Stop Permit Center at City Hall, 456 W Olive Ave, puts building, planning and engineering staff at one counter, and many simple residential permits can be handled online.",
+          "The local layer is design review: the city's Eichler Design Guidelines apply in Eichler neighborhoods, several of those tracts are zoned single-story, and second stories elsewhere are reviewed against floor-area thresholds.",
+          "More detail: [home remodeling in Sunnyvale](/service-areas/sunnyvale)."
+        ]
+      },
+      {
+        "id": "saratoga",
+        "heading": "Saratoga permits",
+        "paragraphs": [
+          "The Community Development Department at City Hall, 13777 Fruitvale Ave, handles building and planning together. Allowable floor area depends on lot size and slope, so it is specific to each parcel.",
+          "The local layer: design review for second stories and larger additions, tree regulations that can require an arborist report for work near a protected tree, and ignition-resistant construction in the wildland-urban interface areas of the western hills.",
+          "More detail: [home remodeling in Saratoga](/service-areas/saratoga)."
+        ]
+      },
+      {
+        "id": "los-gatos",
+        "heading": "Los Gatos permits",
+        "paragraphs": [
+          "The Town's Community Development Department at the Civic Center, 110 E Main St, covers planning and building.",
+          "The local layer: the Town presumes structures built before 1941 to be historic, so exterior changes and additions to those homes are reviewed by the Historic Preservation Committee. Hillside lots follow the Hillside Development Standards and Guidelines.",
+          "More detail: [home remodeling in Los Gatos](/service-areas/los-gatos)."
+        ]
+      },
+      {
+        "id": "next-steps",
+        "heading": "How to keep a permit from delaying your project",
+        "paragraphs": [
+          "Ask about permits at the first meeting, not after the design is done. A contractor who works in your city should be able to tell you which reviews apply, roughly how long they take and what drawings they need. Build that time into the schedule before ordering cabinets or booking a move-out.",
+          "FORMA confirms jurisdiction, prepares the application and schedules the inspections as part of the job. For timing, see [how long a remodel takes in the Bay Area](/guides/how-long-does-a-remodel-take-bay-area), or start with the [remodeling planning guide](/remodeling-planning-guide)."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "eichler-remodeling-south-bay",
+    "title": "Remodeling an Eichler Home in the South Bay",
+    "seoTitle": "Eichler Remodeling in Palo Alto & Sunnyvale | FORMA",
+    "metaDescription": "What makes an Eichler remodel different in Palo Alto, Sunnyvale and San Jose: radiant slabs, post-and-beam structure, no attic and local design rules.",
+    "summary": "Why Eichlers need a different remodeling plan: radiant slabs, exposed structure, no attic and city design guidelines.",
+    "service": "kitchen-remodeling",
+    "serviceAnchor": "kitchen remodeling in San Jose",
+    "datePublished": "2026-11-28",
+    "dateModified": "2026-11-28",
+    "intro": [
+      "Eichler homes are some of the most recognizable houses in the South Bay, and some of the least forgiving to remodel. The features people love, the open plan, the glass walls and the exposed beams, are the same features that leave no room to hide a mistake.",
+      "This guide covers what is different about an Eichler remodel, where the homes are, and which city rules apply. It is written for owners planning a kitchen, bathroom or addition who want to keep the house reading as an Eichler when the work is done."
+    ],
+    "priceRange": null,
+    "sections": [
+      {
+        "id": "where",
+        "heading": "Where the South Bay's Eichlers are",
+        "paragraphs": [
+          "Palo Alto has roughly 2,700 Eichlers, more than any other city, mostly in the south of the city. Two of its tracts, Greenmeadow and Green Gables, are on the National Register of Historic Places. See [home remodeling in Palo Alto](/service-areas/palo-alto).",
+          "In Sunnyvale the tracts are spread across the city, with the largest groups in Fairbrae, Fairwood, Rancho Verde and around Cherry Chase. See [home remodeling in Sunnyvale](/service-areas/sunnyvale). San Jose's best-known Eichler neighborhood is the Fairglen tract in Willow Glen, covered on our [San Jose page](/service-areas/san-jose), and Santa Clara has the Eichler-built Pomeroy Green townhouses."
+        ]
+      },
+      {
+        "id": "structure",
+        "heading": "Post-and-beam: the structure is the finish",
+        "paragraphs": [
+          "A conventional ranch house hides its structure behind drywall and above a ceiling. An Eichler shows it. Posts and beams carry the roof, the ceiling is the underside of the tongue-and-groove roof decking, and there is no attic.",
+          "That changes ordinary remodeling tasks. Recessed lights have no cavity to sit in. A new range hood has no attic to route a duct through. A wall you want to remove may hold a post that carries a beam. Every one of these has a workable answer, but it has to be designed before demolition, not improvised after."
+        ],
+        "list": [
+          "Lighting: surface, track or pendant fixtures, or wiring routed above the roof deck during a re-roof.",
+          "Ventilation: a duct run planned through an exterior wall or the roof, placed where it suits the beam layout.",
+          "Walls: confirm what each post carries before changing the plan."
+        ]
+      },
+      {
+        "id": "radiant-slab",
+        "heading": "The radiant slab",
+        "paragraphs": [
+          "Eichlers were built with radiant heat: tubing cast into the concrete floor slab. Many original systems have been repaired, abandoned or replaced, and the condition of yours shapes the whole project.",
+          "The practical rule is simple. Do not cut or drill the slab until the tubing has been located. Moving a kitchen sink or adding a bathroom drain means trenching concrete, and a trench through live tubing turns a plumbing change into a heating repair. If the radiant system no longer works, the remodel is the moment to decide what replaces it, since the choice affects flooring, electrical capacity and where equipment can go."
+        ]
+      },
+      {
+        "id": "kitchen",
+        "heading": "Kitchens and bathrooms in an Eichler",
+        "paragraphs": [
+          "Original Eichler kitchens are compact and often sit in the middle of the plan, open to the living area. That openness is why layout matters more than finish. A kitchen that blocks the sightline to the glass wall, or cabinets that run above the beam line, will look wrong however good the materials are.",
+          "Keep upper cabinets below the beams, choose flat or simple door profiles and plan the island around the post locations. In bathrooms, the slab governs how far a drain can move. FORMA plans this as one design-build scope; see our [kitchen remodeling in San Jose](/services/kitchen-remodeling) page for how the process works."
+        ]
+      },
+      {
+        "id": "envelope",
+        "heading": "Glass, roof and comfort",
+        "paragraphs": [
+          "Large panes of original single glazing and flat or low-slope roofs with little insulation make an unimproved Eichler expensive to heat and cool. The roof is usually the best opportunity: insulation added above the deck during a re-roof improves comfort without touching the exposed ceiling inside.",
+          "Window replacement needs care. The slim frames and floor-to-ceiling proportions are a large part of the architecture, and bulky replacement frames change the look of the whole house. Ask to see the frame profile before approving a window package."
+        ]
+      },
+      {
+        "id": "rules",
+        "heading": "City rules that apply to Eichlers",
+        "paragraphs": [
+          "Both Palo Alto and Sunnyvale publish Eichler design guidelines, and both have Eichler tracts with single-story zoning that rules out a second floor. In Palo Alto, second-story proposals elsewhere go through Individual Review. Whether a given street is covered depends on the tract, so check before sketching an addition.",
+          "For the permit office in each city, see our guide to [remodeling permits by South Bay city](/guides/remodeling-permits-south-bay-cities). Rules change, and the city's planning staff have the final word on your parcel."
+        ]
+      },
+      {
+        "id": "contractor",
+        "heading": "What to ask a contractor",
+        "paragraphs": [
+          "An Eichler remodel rewards planning and punishes guesswork. Before you hire anyone, ask how they will handle the things that are specific to these houses."
+        ],
+        "list": [
+          "How will you locate the radiant tubing before cutting the slab?",
+          "Where will new wiring, ducting and plumbing run, given there is no attic?",
+          "Which posts and beams are affected by the layout change, and who is engineering it?",
+          "Does my tract have single-story zoning or design guidelines?",
+          "How will the new windows and cabinets relate to the beam line?"
+        ]
+      }
+    ]
+  },
 ];
