@@ -135,6 +135,15 @@ export default async function CityPage({ params }: PageProps) {
           <p>Not sure where to begin? The <Link href="/remodeling-planning-guide">home remodeling planning guide</Link> walks through scope, proposals and permits.</p>
         </section>
 
+        {(slug === "palo-alto" || slug === "sunnyvale") && (
+          <section className="service-planning" aria-labelledby="local-remodel-start">
+            <p className="eyebrow">Planning your scope</p>
+            <h2 id="local-remodel-start">{slug === "palo-alto" ? "Planning a whole-home remodel in Palo Alto" : "Planning a phased remodel in Sunnyvale"}</h2>
+            {slug === "palo-alto" ? <p>Before comparing bids for several rooms, put all the work on one scope. Decide which walls, openings and fixture locations might change, and ask each contractor to separate design, construction and finish allowances. That makes it easier to compare proposals for the same work.</p> : <p>If you plan to stay in the house, start by identifying which kitchen and bathroom functions must stay available. Ask how the work can be sequenced, where materials will be stored and when water or power might need to be shut off.</p>}
+            <p>To see an example of how a multi-room scope comes together, explore our <Link href="/projects/san-jose-whole-home-remodel">completed whole-home remodel in San Jose</Link>.</p>
+          </section>
+        )}
+
         <section className="service-planning" id="neighborhoods" aria-labelledby="neighborhoods-title">
           <p className="eyebrow">Neighborhoods</p>
           <h2 id="neighborhoods-title">{city.name} neighborhoods we serve</h2>

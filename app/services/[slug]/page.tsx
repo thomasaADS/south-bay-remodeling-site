@@ -112,6 +112,20 @@ export default async function ServicePage({ params }: PageProps) {
           {content.overview.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </section>
 
+        {slug === "bathroom-remodeling" && (
+          <section className="service-planning" aria-labelledby="bathroom-project-example">
+            <h2 id="bathroom-project-example">See two finished San Jose bathrooms</h2>
+            <p>Compare vanity, lighting and shower finishes in a <Link href="/projects/san-jose-whole-home-remodel#project-photos">completed San Jose remodel</Link>. For your own project, start by deciding whether the fixtures can stay in place. Our <Link href="/guides/bathroom-remodel-cost-san-jose">San Jose bathroom cost guide</Link> explains how layout, tile and waterproofing can change the scope.</p>
+          </section>
+        )}
+        {slug === "home-additions" && (
+          <section className="service-planning" aria-labelledby="addition-choice">
+            <h2 id="addition-choice">One more room, another floor, or a separate living space?</h2>
+            <p>A ground-floor addition uses more yard area. A second story preserves more yard but involves the existing structure. An ADU serves a different purpose if you want an independent living space. Start with the space you need, the existing floor plan and what you want to retain outdoors.</p>
+            <p>Compare the trade-offs using our <Link href="/guides/home-addition-cost-permits-san-jose">San Jose addition cost and permits guide</Link> and <Link href="/guides/adu-rules-san-jose">San Jose ADU guide</Link>.</p>
+          </section>
+        )}
+
         <section className="detail-grid" id="scope">
           <div>
             <p className="eyebrow">A connected scope</p>

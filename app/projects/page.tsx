@@ -43,6 +43,13 @@ export default function ProjectsPage() {
           </figure>
         </section>
 
+        <section className="related-services" aria-labelledby="featured-project-heading">
+          <p className="eyebrow">Featured project · San Jose, CA</p>
+          <h2 id="featured-project-heading">A whole-home remodel, room by room</h2>
+          <p>See the open kitchen, two remodeled bathrooms and updated living areas from one completed FORMA renovation.</p>
+          <div><Link href="/projects/san-jose-whole-home-remodel">Explore the San Jose whole-home remodel</Link></div>
+        </section>
+
         <ReviewsSection all withVideo heading="Hear it from the homeowners" />
         <ProjectGallerySection all heading="Completed remodeling projects" />
 
