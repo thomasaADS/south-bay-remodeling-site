@@ -36,15 +36,16 @@ export function readEmailConfig(env: Record<string, string | undefined>): EmailC
   return { apiKey, from: `FORMA Website <${from}>` };
 }
 
-export function consultationEmail(data: Consultation, requestId: string, from: string) {
+export function consultationEmail(data: Consultation, requestId: string, from: string, sourcePath = "/", leadReference = requestId, update = false) {
   return {
     from,
     to: [CONSULTATION_RECIPIENT],
-    reply_to: data.email,
-    subject: "New FORMA project inquiry",
+    ...(data.email ? { reply_to: data.email } : {}),
+    subject: update ? "FORMA project inquiry update (same reference)" : "New FORMA project inquiry",
     text: [
       "New project consultation request from formadpb.com",
       "",
+      `Source page: https://formadpb.com${sourcePath}`,
       `Name: ${data.name}`,
       `Email: ${data.email}`,
       `Phone: ${data.phone || "Not provided"}`,
@@ -57,7 +58,7 @@ export function consultationEmail(data: Consultation, requestId: string, from: s
       `Investment range: ${data.budget}`,
       `Project notes: ${data.description || "Not provided"}`,
       `Contact permission: ${data.consent ? "Confirmed" : "Not confirmed"}`,
-      `Request reference: ${requestId}`,
+      `Request reference: ${leadReference}`,
     ].join("\n"),
   };
 }
@@ -94,6 +95,9 @@ export async function sendConsultationEmail(
   data: Consultation,
   requestId: string,
   env: Record<string, string | undefined> = process.env,
+  sourcePath = "/",
+  leadReference = requestId,
+  update = false,
 ): Promise<EmailResult> {
   const config = readEmailConfig(env);
   if (typeof config === "string")
@@ -110,7 +114,7 @@ export async function sendConsultationEmail(
         Accept: "application/json",
         "Idempotency-Key": `forma-consultation/${requestId}`,
       },
-      body: JSON.stringify(consultationEmail(data, requestId, config.from)),
+      body: JSON.stringify(consultationEmail(data, requestId, config.from, sourcePath, leadReference, update)),
       signal,
       redirect: "error",
       cache: "no-store",

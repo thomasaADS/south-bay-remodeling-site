@@ -1,0 +1,28 @@
+.content-hero > .consultation-hero-aside,
+.detail-hero > .consultation-hero-aside { padding: 32px clamp(22px,4vw,64px) 32px 0; align-self: start; min-width: 0; }
+.compact-consultation-anchor { scroll-margin-top: 100px; }
+.compact-form { padding: 24px; }
+.compact-form h3 { font-size: 1.5rem; margin-bottom: 16px; }
+.compact-fields { border: 0; padding: 0; margin: 0; min-width: 0; }
+.compact-fields .form-field { margin-top: 10px; gap: 4px; }
+.compact-fields .form-field:first-child { margin-top: 0; }
+.compact-consent { display: block; font-size: .85rem; line-height: 1.5; margin: 12px 0; }
+.compact-consent input { width: 18px; height: 18px; vertical-align: middle; }
+.compact-consent a { text-decoration: underline; }
+.compact-form button { width: 100%; }
+.compact-honeypot { position: absolute; left: -10000px; height: 1px; width: 1px; overflow: hidden; }
+.compact-proof { padding: 14px 0 10px; font-size: .875rem; display: grid; gap: 8px; color: var(--forest); }
+.compact-proof a { text-decoration: underline; }
+.compact-project { display: flex; gap: 10px; align-items: center; }
+.compact-project img { width: 88px; height: 64px; object-fit: cover; }
+.content-hero .consultation-hero-aside figure,
+.detail-hero .consultation-hero-aside figure { min-height: 180px; margin-top: 12px; }
+@media(max-width:900px) {
+  .content-hero:has(.consultation-hero-aside) > div:first-child, .detail-hero:has(.consultation-hero-aside) > div:first-child { padding: 36px var(--page-x) 18px; }
+  .content-hero > .consultation-hero-aside, .detail-hero > .consultation-hero-aside { padding: 0 var(--page-x) 24px; }
+  .compact-form { padding: 18px; }
+}
+
+.compact-review { margin: 2px 0; border-left: 2px solid var(--gold); padding-left: 10px; }
+.compact-review p { margin: 0 0 4px; line-height: 1.5; }
+.compact-review cite { font-size: .78rem; font-style: normal; }

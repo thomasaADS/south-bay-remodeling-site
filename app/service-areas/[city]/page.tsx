@@ -1,3 +1,4 @@
+import { ConsultationHeroAside } from "../../consultation-hero";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -79,7 +80,7 @@ export default async function CityPage({ params }: PageProps) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }} />
-      <Navigation />
+      <Navigation localConsultation />
       <main id="main-content" className="content-page">
         <section className="content-hero area-hero">
           <div>
@@ -89,12 +90,14 @@ export default async function CityPage({ params }: PageProps) {
             <p className="eyebrow">Licensed design-build · CSLB #{business.license}</p>
             <h1>Home Remodeling Contractor in {city.name}, CA</h1>
             <p>{content.intro[0]}</p>
-            <Link className="button button-primary" href="/#consultation">Book a free consultation</Link>
+            <Link className="button button-primary" href="#consultation">Book a free consultation</Link>
           </div>
+          <ConsultationHeroAside sourcePath={path}>
           <figure>
             <CoverImage src={localPhoto?.src ?? "/images/hero-indoor-outdoor.webp"} alt={localPhoto?.alt ?? "Kitchen opening to a California courtyard through wide glass doors (design inspiration)"} sizes="(max-width: 900px) 100vw, 45vw" priority />
             <figcaption>{localPhoto ? `Completed FORMA project · ${city.name}, CA` : "Design inspiration shown · Not a completed FORMA project"}</figcaption>
           </figure>
+          </ConsultationHeroAside>
         </section>
 
         {/* Real local proof: completed projects and client words from this city only. Hidden when there are none (app/proof.ts). */}
@@ -183,13 +186,13 @@ export default async function CityPage({ params }: PageProps) {
           <h2 id="city-cta-title">Planning a remodel in {city.name}? Start with a conversation.</h2>
           <address>{business.name}<br />{business.street}<br />{business.city}, {business.region} {business.postalCode}</address>
           <div>
-            <Link className="button button-primary" href="/#consultation">Book a free consultation</Link>
+            <Link className="button button-primary" href="#consultation">Book a free consultation</Link>
             <a href={`tel:${business.phoneE164}`}>{business.phoneDisplay}</a>
             <a href={`mailto:${business.email}`}>{business.email}</a>
           </div>
         </section>
       </main>
-      <SeoFooter />
+      <SeoFooter localConsultation />
     </>
   );
 }

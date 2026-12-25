@@ -1,4 +1,5 @@
-import { parseConsultation, validateConsultation } from "@/lib/consultation";
+import { sendConsultationWebhook } from "@/lib/consultation-webhook";
+import { parseConsultation, validateConsultation, validateCompactConsultation, consultationSourcePaths, validateContactCapture, isEmailAddress } from "@/lib/consultation";
 import { sendConsultationEmail } from "@/lib/consultation-email";
 import { deliveryMessages } from "@/lib/consultation-delivery";
 
@@ -46,7 +47,21 @@ export async function POST(request: Request) {
   const data = parseConsultation(input);
   if (!data || data.website)
     return invalid("Please check your request.", 400);
-  const errors = validateConsultation(data);
+  const meta = input as Record<string, unknown>;
+  const short = meta.kind === "short";
+  const staged = meta.kind === "staged";
+  const stage = staged ? Number(meta.stage) : 3;
+  const useSheet = process.env.CONSULTATION_SHEET_STAGED_ENABLED === "true";
+  if (meta.kind !== undefined && !short && !staged) return invalid("Please check your request.", 400);
+  const sourcePath = meta.sourcePath === undefined && !short ? "/" : meta.sourcePath;
+  if (typeof sourcePath !== "string" || !consultationSourcePaths.includes(sourcePath) || (short && sourcePath === "/") || (!short && sourcePath !== "/"))
+    return invalid("Please submit from a supported FORMA page.", 400);
+  if (staged && (!useSheet || sourcePath !== "/" || ![1,2,3].includes(stage))) return invalid("This form is not available.", 400);
+  const errors = short ? validateCompactConsultation(data) : staged
+    ? { ...validateContactCapture(data), ...(stage >= 2 ? validateConsultation(data, 0) : {}), ...(stage === 3 ? validateConsultation(data, 1) : {}) }
+    : validateConsultation(data);
+  if (staged && ((stage === 1 && (data.projectTypes.length || data.city || data.zip)) || (stage < 3 && (data.planningStage || data.timeline || data.budget || data.description || data.email)) || (data.email && !isEmailAddress(data.email))))
+    return invalid("Please check the submitted step.", 400);
   if (Object.keys(errors).length)
     return invalid("Please check the highlighted fields.", 422, errors);
   const requestId = request.headers.get("idempotency-key") ?? "";
@@ -58,7 +73,15 @@ export async function POST(request: Request) {
     return invalid("Please refresh and try again.", 400);
 
   const started = performance.now();
-  const result = await sendConsultationEmail(data, requestId);
+  const sheetStatus = await sendConsultationWebhook(data, sourcePath, meta, requestId, stage, staged);
+  if (process.env.CONSULTATION_WEBHOOK_URL || process.env.CONSULTATION_WEBHOOK_SECRET)
+    console.info({ event:"consultation_sheet_delivery", requestId, stage, status:sheetStatus });
+  // A stage-2 update that reached the Sheet need not trigger another email.
+  // If it fails, send a clearly labelled update with the original lead reference.
+  // The first and final stage always notify Office. All retries use stage keys.
+  if (staged && stage === 2 && sheetStatus === "accepted")
+    return reply({status:"accepted",accepted:true,requestId,delivery:"sheet"},200);
+  const result = await sendConsultationEmail(data, staged ? requestId + "/stage-" + stage : requestId, process.env, sourcePath, requestId, staged && stage > 1);
   // Fixed categories and opaque request/provider IDs only; never log lead
   // fields, credentials, provider messages, or raw exceptions.
   const diagnostic = {
@@ -70,12 +93,16 @@ export async function POST(request: Request) {
   };
   if (result.status === "accepted") console.info(diagnostic);
   else console.warn(diagnostic);
-  if (result.status === "accepted")
-    return reply({ status: "accepted", accepted: true, requestId }, 200);
+  if (result.status === "accepted" || sheetStatus === "accepted")
+    return reply({ status: "accepted", accepted: true, requestId, ...((process.env.CONSULTATION_WEBHOOK_URL || process.env.CONSULTATION_WEBHOOK_SECRET) ? {
+      delivery: sheetStatus === "accepted" ? (result.status === "accepted" ? "both" : "sheet") : "email",
+    } : {}) }, 200);
+  const failedStatus = result.status === "unconfirmed" || sheetStatus === "unconfirmed" ? "unconfirmed" : "unavailable";
   return reply({
-    status: result.status,
+    status: failedStatus,
     accepted: false,
-    error: deliveryMessages[result.status],
+    error: sheetStatus === "unconfirmed" ? "We couldn’t confirm whether your inquiry was saved. Please contact FORMA before sending again." : deliveryMessages[failedStatus],
     requestId,
-  }, result.status === "unavailable" ? 503 : 502);
+    ...(sheetStatus === "unconfirmed" ? { storage: "sheet" } : {}),
+  }, failedStatus === "unavailable" ? 503 : 502);
 }

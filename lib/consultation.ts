@@ -143,3 +143,28 @@ export function parseConsultation(input: unknown): Consultation | null {
   }
   return result;
 }
+
+export const consultationSourcePaths = [
+  "/", "/services", "/service-areas",
+  ...["kitchen-remodeling", "bathroom-remodeling", "home-additions", "landscaping", "interior-exterior-painting"].map((slug) => "/services/" + slug),
+  ...["san-jose", "fremont", "santa-clara", "palo-alto", "milpitas", "sunnyvale", "saratoga", "los-gatos"].map((slug) => "/service-areas/" + slug),
+] as const;
+
+export function validateCompactConsultation(data: Consultation): Errors {
+  const errors: Errors = {};
+  if (!data.name.trim() || data.name.length > 100) errors.name = "Enter your name.";
+  if (data.phone.length > 40 || !/^[+()\d\s.-]+$/.test(data.phone) || !/^\d{10,15}$/.test(data.phone.replace(/\D/g, ""))) errors.phone = "Enter a phone number with 10–15 digits.";
+  if (data.projectTypes.length !== 1 || !projectTypes.includes(data.projectTypes[0] as (typeof projectTypes)[number])) errors.projectTypes = "Choose a project type.";
+  if (data.contactMethod !== "Phone" || data.email || data.city || data.zip || data.planningStage || data.timeline || data.budget || data.description) errors.contactMethod = "Please use the short consultation form.";
+  if (!data.consent) errors.consent = "Confirm that FORMA may contact you about this project.";
+  return errors;
+}
+
+export function validateContactCapture(data: Consultation): Errors {
+  const errors: Errors = {};
+  if (!data.name.trim() || data.name.length > 100) errors.name = "Enter your name.";
+  if (data.phone.length > 40 || !/^[+()\d\s.-]+$/.test(data.phone) || !/^\d{10,15}$/.test(data.phone.replace(/\D/g, ""))) errors.phone = "Enter a phone number with 10–15 digits.";
+  if (!data.consent) errors.consent = "Confirm that FORMA may contact you about this project.";
+  if (data.contactMethod !== "Phone") errors.contactMethod = "Please select phone contact.";
+  return errors;
+}

@@ -5,7 +5,7 @@ import { cities, services } from "./site-data";
 
 const cityPairs = [0, 2, 4, 6].map((index) => cities.slice(index, index + 2));
 
-export function SeoFooter({ home = false }: { home?: boolean }) {
+export function SeoFooter({ home = false, localConsultation = false }: { home?: boolean; localConsultation?: boolean }) {
   return (
     <footer>
       <div className="footer-top">
@@ -17,7 +17,7 @@ export function SeoFooter({ home = false }: { home?: boolean }) {
           loading="lazy"
         />
         <p>Thoughtful design. Coordinated construction. Homes made for South Bay living.</p>
-        {home ? <a href="#top">Back to top</a> : <Link href="/#consultation">Book a free consultation</Link>}
+        {home ? <a href="#top">Back to top</a> : <Link href={localConsultation || home ? "#consultation" : "/#consultation"}>Book a free consultation</Link>}
       </div>
       <div className="footer-links">
         <div>
@@ -37,7 +37,7 @@ export function SeoFooter({ home = false }: { home?: boolean }) {
           <Link href="/remodeling-planning-guide">Remodeling Planning Guide</Link>
           <Link href="/guides">Remodeling Guides</Link>
           <Link href="/#approach">Our Approach</Link>
-          <Link href="/#consultation">Book a Free Consultation</Link>
+          <Link href={localConsultation || home ? "#consultation" : "/#consultation"}>Book a Free Consultation</Link>
           <a href={business.instagram} target="_blank" rel="noopener noreferrer" aria-label="FORMA on Instagram (opens in a new tab)">
             Instagram
           </a>
