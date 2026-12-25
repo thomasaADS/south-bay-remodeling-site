@@ -3522,32 +3522,29 @@ h2 {
 @media (min-width: 1341px) and (max-width: 1550px) { .desktop-nav a.nav-wide-only { display:none; } }
 
 
-/* A compact, reusable social stamp row: links retain descriptive accessible names. */
+
+/* Monochrome, accessible social stamps match FORMA instead of brand-colored tiles. */
 .social-stamps { display:flex; flex-wrap:wrap; align-items:center; gap:10px; width:fit-content; max-width:100%; }
-.social-stamps .social-stamp-link { display:inline-flex; align-items:center; justify-content:center; flex:0 0 46px; width:46px; height:46px; min-height:46px; border:1px solid rgba(16,43,36,.11); padding:3px; background:transparent; border-radius:12px; text-decoration:none; box-shadow:none; transition:transform .15s ease, background-color .15s ease, border-color .15s ease; }
-.social-stamps .social-stamp-link:hover { background:rgba(216,181,104,.13); border-color:var(--gold); transform:translateY(-2px); }
+.social-stamps .social-stamp-link { display:inline-flex; align-items:center; justify-content:center; flex:0 0 46px; width:46px; height:46px; min-height:46px; padding:0; color:var(--forest); border:1px solid rgba(18,61,48,.24); background:transparent; border-radius:50%; text-decoration:none; box-shadow:none; transition:transform .15s ease, border-color .15s ease, opacity .15s ease; }
+.social-stamps .social-stamp-link:hover { border-color:var(--forest); background:transparent; transform:translateY(-2px); }
 .social-stamps .social-stamp-link:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
-.social-brand-icon { width:38px; height:38px; min-width:38px; flex:0 0 38px; display:inline-grid; place-items:center; border-radius:9px; background:#fff; color:#4285f4; vertical-align:middle; border:1px solid rgba(16,43,36,.08); }
-.social-brand-icon svg { width:24px; height:24px; display:block; }
-.social-brand-icon--yelp { color:#d32323; }
-.social-brand-icon--instagram { color:#fff; background:radial-gradient(circle at 27% 100%,#ffd05b 0%,#f77737 24%,#e4405f 48%,#c13584 72%,#833ab4 100%); border:0; }
-.social-brand-icon--instagram svg { width:22px; height:22px; }
+.social-brand-icon { display:inline-grid; place-items:center; width:26px; height:26px; min-width:26px; flex:0 0 26px; color:inherit; background:transparent; border:0; }
+.social-brand-icon svg { width:24px; height:24px; display:block; color:inherit; }
 .footer-social { margin-top:16px; }
-.footer-social .social-stamp-link,.home-social-stamps .social-stamp-link { border-color:rgba(255,255,255,.24); }
-.footer-social .social-brand-icon--yelp { color:#d32323; }
-.footer-social .social-brand-icon--instagram { color:#fff; }
-.footer-social .social-brand-icon--google { color:#4285f4; }
+.footer-social .social-stamp-link,.home-social-stamps .social-stamp-link { color:#e5ece6; background:transparent; border-color:rgba(229,236,230,.44); }
+.footer-social .social-stamp-link:hover,.home-social-stamps .social-stamp-link:hover { color:white; border-color:#e5ece6; }
+.footer-social .social-stamp-link .social-brand-icon { color:inherit; }
 .google-reviews-actions .social-stamps { gap:10px; padding:0; }
-.google-reviews-actions .social-stamp-link,.proof-social-links .social-stamp-link,.direct-contact .social-stamp-link { border:1px solid rgba(16,43,36,.11); padding:3px; }
-.direct-contact .home-social-stamps .social-stamp-link { border-color:rgba(255,255,255,.24); }
+.google-reviews-actions .social-stamp-link,.proof-social-links .social-stamp-link,.direct-contact .social-stamp-link { border:1px solid rgba(18,61,48,.24); padding:0; }
+.direct-contact .home-social-stamps .social-stamp-link { border-color:rgba(229,236,230,.44); color:#e5ece6; }
 .home-social-stamps { flex:0 0 100%; margin-top:5px; }
 .compact-social-links { align-items:center; gap:12px; }
 .compact-social-links .compact-team-link { font-weight:600; }
 .team-social-panel .team-social-stamps { margin-top:16px; gap:12px; }
-.team-social-panel .social-stamp-link { display:inline-flex; grid-template-columns:none; gap:0; border:1px solid var(--line); padding:3px; }
-.team-social-panel .social-stamp-link:last-child { border:1px solid var(--line); }
+.team-social-panel .social-stamp-link { display:inline-flex; grid-template-columns:none; gap:0; border:1px solid rgba(18,61,48,.24); padding:0; }
+.team-social-panel .social-stamp-link:last-child { border:1px solid rgba(18,61,48,.24); }
 .mobile-menu nav .menu-social-stamps { margin:12px 0; }
-.mobile-menu nav .social-stamps .social-stamp-link { display:inline-flex; min-height:46px; border:1px solid var(--line); padding:3px; margin:0; width:46px; }
+.mobile-menu nav .social-stamps .social-stamp-link { display:inline-flex; min-height:46px; border:1px solid rgba(18,61,48,.24); padding:0; margin:0; width:46px; }
 @media(prefers-reduced-motion:reduce){.social-stamps .social-stamp-link { transition:none; }.social-stamps .social-stamp-link:hover { transform:none; }}
 /* Keep the stamps in one row when the footer is shared across tablet layouts. */
 @media (min-width:701px) and (max-width:1100px) {
