@@ -18,6 +18,7 @@ export function ConsultationHeroAside({ sourcePath, projectType, children }: { s
         <p>California contractor license · CSLB #{business.license}</p>
         {review && <blockquote className="compact-review"><p>{review.text}</p><cite>{review.author} · Google review (business-wide)</cite></blockquote>}
         <a href={reviewsUrl} target="_blank" rel="noopener noreferrer">Read genuine FORMA client reviews on Google ↗</a>
+        <div className="compact-social-links"><a href={business.yelp} target="_blank" rel="noopener noreferrer">Yelp</a><a href={business.instagram} target="_blank" rel="noopener noreferrer">Instagram</a><Link href="/team">Meet our team</Link></div>
         <Link className="compact-project" href="/projects/san-jose-whole-home-remodel">
           <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="88px" />
           <span><strong>Completed South Bay project</strong><br />{project.title} · View project</span>

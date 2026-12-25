@@ -3515,3 +3515,9 @@ h2 {
 .google-reviews-skeleton span:first-child { height: 44px; width: 55%; }
 .google-reviews-status { border: 0; clip: rect(0 0 0 0); height: 1px; margin: -1px; overflow: hidden; padding: 0; position: absolute; white-space: nowrap; width: 1px; }
 @media (max-width: 700px) { .google-reviews-widget { height: 420px; } }
+
+/* Team discovery and business profile links; preserve existing contact actions. */
+.forma-team-link { display:inline-block; color:var(--forest); border-bottom:1px solid var(--gold); padding-bottom:5px; font-weight:650; margin-top:10px; }
+.footer-social { display:grid; gap:8px; margin-top:12px; }
+.compact-social-links { display:flex; flex-wrap:wrap; gap:8px 14px; }
+@media (min-width: 1341px) and (max-width: 1550px) { .desktop-nav a.nav-wide-only { display:none; } }

@@ -3,12 +3,14 @@
 import Link from "next/link";
 
 import Image from "next/image";
+import { business } from "./business";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
-const instagram = "https://www.instagram.com/formadpb/";
+const instagram = business.instagram;
 const menu = [
   ["Services", "/services"],
   ["Projects", "/projects"],
+  ["Our Team", "/team"],
   ["Home additions", "/services/home-additions"],
   ["Service areas", "/service-areas"],
   ["Planning guide", "/remodeling-planning-guide"],
@@ -17,7 +19,7 @@ const menu = [
 ];
 // Shown on wide screens only, so the header never overflows on small laptops.
 // These links stay in the mobile menu and the footer at every width.
-const wideOnly = new Set(["/remodeling-planning-guide", "/guides", "/#approach"]);
+const wideOnly = new Set(["/services/home-additions", "/remodeling-planning-guide", "/guides", "/#approach"]);
 
 export function Navigation({ localConsultation = false }: { localConsultation?: boolean } = {}) {
   const menuRef = useRef<HTMLDetailsElement>(null);
@@ -91,6 +93,8 @@ export function Navigation({ localConsultation = false }: { localConsultation?: 
           >
             Instagram
           </a>
+          <a href={business.googleMapsUrl} target="_blank" rel="noopener noreferrer">Google Business Profile</a>
+          <a href={business.yelp} target="_blank" rel="noopener noreferrer">Yelp</a>
           <Link href={localConsultation ? "#consultation" : "/#consultation"} onClick={closeMenu}>
             Book a free consultation
           </Link>

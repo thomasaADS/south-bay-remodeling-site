@@ -19,8 +19,10 @@ export const business = {
   licenseClass: "B - General Building",
   licenseUrl: "https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/LicenseDetail.aspx?LicNum=1162108",
   instagram: "https://www.instagram.com/formadpb/",
+  yelp: "https://www.yelp.com/biz/forma-design-build-san-jose-2",
+  googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=FORMA%20Design%20%2B%20Build%20San%20Jose&query_place_id=ChIJJb2AUm0f-GARK3ZxLLE72pg",
   // TODO(owner): paste the Google Business Profile URL (the g.page / maps.app.goo.gl share link).
-  // While this is null it is left out of schema `sameAs`.
+  // When unset, the already verified Google Place ID link is used in schema instead.
   googleBusinessProfileUrl: null as string | null,
   // TODO(owner): confirm the map pin. These coordinates are the approximate location of
   // 360 S Market St, San Jose, CA 95113 and should be matched to the Google Business Profile pin.
@@ -51,7 +53,7 @@ export const areaServedSchema = serviceAreaNames.map((name) => ({
 
 /** Sitewide GeneralContractor + WebSite graph, rendered once in the root layout <head>. */
 export function businessGraph(catalog: { title: string; slug: string }[] = []) {
-  const sameAs = [business.instagram, business.googleBusinessProfileUrl].filter(Boolean);
+  const sameAs = [business.instagram, business.yelp, business.googleBusinessProfileUrl || business.googleMapsUrl].filter(Boolean);
   return {
     "@context": "https://schema.org",
     "@graph": [
