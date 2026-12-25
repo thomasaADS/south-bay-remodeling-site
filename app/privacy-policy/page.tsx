@@ -80,6 +80,16 @@ export default function PrivacyPolicyPage() {
               information or other sensitive personal information.
             </p>
             <p>
+              Some consultation forms may save an inquiry as soon as you submit
+              the contact-information step, before you finish other project
+              questions. If enabled, we may keep the submitted name, phone
+              number, originating page and later project details together in
+              our inquiry records. We may use service providers, including
+              email and Google Sheets, to securely store and manage those records
+              and help respond to you. Submitting a consultation inquiry is not
+              an opt-in to unrelated marketing.
+            </p>
+            <p>
               When you submit the form, you authorize FORMA to contact you about
               that inquiry using the contact information and method you provide.
               See our <Link href="/terms-of-use">Terms of Use</Link> for the form-use
