@@ -107,10 +107,12 @@ export async function POST(request: Request) {
     return reply({ status: "accepted", accepted: true, requestId, ...((process.env.CONSULTATION_WEBHOOK_URL || process.env.CONSULTATION_WEBHOOK_SECRET) ? {
       delivery: sheetStatus === "accepted" ? (result.status === "accepted" ? "both" : "sheet") : "email",
     } : {}) }, 200);
+  const failedStatus = result.status === "unconfirmed" || sheetStatus === "unconfirmed" ? "unconfirmed" : "unavailable";
   return reply({
-    status: result.status,
+    status: failedStatus,
     accepted: false,
-    error: deliveryMessages[result.status],
+    error: sheetStatus === "unconfirmed" ? "We couldn’t confirm whether your inquiry was saved. Please contact FORMA before sending again." : deliveryMessages[failedStatus],
     requestId,
-  }, result.status === "unavailable" ? 503 : 502);
+    ...(sheetStatus === "unconfirmed" ? { storage: "sheet" } : {}),
+  }, failedStatus === "unavailable" ? 503 : 502);
 }

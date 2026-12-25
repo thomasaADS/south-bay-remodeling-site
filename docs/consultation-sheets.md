@@ -10,3 +10,5 @@ The current route continues to email Office@formadpb.com until the owner enables
 
 ## Existing append-style webhook (one-shot forms)
 Set server-only CONSULTATION_WEBHOOK_URL and CONSULTATION_WEBHOOK_SECRET to the approved endpoint and secret. Send exactly secret,name,phone,email,project,city,page,utm_source,utm_campaign,gclid; all strings. Follow redirects and accept only JSON ok:true. Email continues even when Sheet fails; accepted if either destination succeeds. Safe status only logs. This existing endpoint is not verified to upsert and does not enable the staged homepage. Never share endpoint credentials in Git.
+
+The existing append webhook has no lead ID/idempotency contract. A timeout or malformed acknowledgement may hide a completed write, so when neither destination confirms success, the UI holds ambiguous attempts and asks the visitor to confirm receipt before retrying. Never auto-retry an ambiguous append. Cross-navigation GCLID/UTM tracking is not persisted; only current URL allowlisted parameters are used. Full cross-session attribution requires separately reviewed consent and retention.
