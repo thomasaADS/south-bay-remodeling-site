@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState, type FormEvent } from "react";
 import { emptyConsultation, projectTypes, planningStages, timelines, budgets, validateContactCapture, validateConsultation, type Consultation } from "@/lib/consultation";
-import { sendConsultation } from "@/lib/consultation-delivery";
+import { pageConsultationAttribution, sendConsultation } from "@/lib/consultation-delivery";
 import { business } from "./business";
 
 export function StagedConsultation() {
@@ -17,7 +17,7 @@ export function StagedConsultation() {
     if(!id.current) id.current=crypto.randomUUID();
     sending.current=true;setPending(true);setMessage("");
     try {
-      const payload = { ...data, sourcePath:"/",kind:"staged",stage:step };
+      const payload = { ...data, sourcePath:"/",kind:"staged",stage:step,...pageConsultationAttribution() };
       const result=await sendConsultation(payload,id.current);
       if(result.status!=="accepted"){setMessage("We could not confirm that this step was saved. Retry the same answers or contact FORMA at "+business.phoneDisplay+".");return;}
       if(step===1 && !converted.current){
@@ -33,10 +33,10 @@ export function StagedConsultation() {
   function choice(key:"planningStage"|"timeline"|"budget", label:string, options:readonly string[]){
     return <div className="form-field"><label htmlFor={"staged-"+key}>{label}</label><select id={"staged-"+key} required value={data[key]} onChange={e=>update(key,e.target.value)}><option value="">Select an option</option>{options.map(v=><option key={v}>{v}</option>)}</select></div>;
   }
-  if(done)return <div className="consultation-form" role="status"><h3>Your project details are saved.</h3><p>Thank you. Your details have been recorded with your original consultation request.</p></div>;
+  if(done)return <div className="consultation-form" role="status"><h3>Your project details have been accepted.</h3><p>Thank you. Your details were accepted with your original consultation reference.</p></div>;
   return <form data-clarity-mask="true" className="consultation-form" aria-labelledby="staged-title" onSubmit={submit}>
     <p className="form-kicker">Step {step} of 3</p><h3 id="staged-title">{["Let’s start a conversation.","Tell us about your project.","Share your planning details."][step-1]}</h3>
-    <p className="form-intro">{step===1?"When you continue, we save your contact details so FORMA can follow up, even if you leave the form.":"Your contact request is saved. These details update that same inquiry."}</p>
+    <p className="form-intro">{step===1?"When you continue, we save your contact details so FORMA can follow up, even if you leave the form.":"Your contact request was accepted. These details update that same inquiry."}</p>
     <fieldset disabled={pending} className="form-body">
     {step===1 && <>{input("name","Full name")}{input("phone","Phone number","tel",true,40)}<label className="form-consent"><input type="checkbox" required checked={data.consent} onChange={e=>update("consent",e.target.checked)}/> <span>I agree that FORMA may contact me about this project. See our <a href="/privacy-policy">Privacy Policy</a> and <a href="/terms-of-use">Terms of Use</a>.</span></label></>}
     {step===2 && <><fieldset className="project-options"><legend>Choose project types</legend><div className="project-option-grid">{projectTypes.map(v=><label className="project-option" key={v}><input type="checkbox" checked={data.projectTypes.includes(v)} onChange={e=>update("projectTypes",e.target.checked?[...data.projectTypes,v]:data.projectTypes.filter(x=>x!==v))}/>{v}</label>)}</div></fieldset>{input("city","Property city")}{input("zip","ZIP code (optional)","text",false,5)}</>}

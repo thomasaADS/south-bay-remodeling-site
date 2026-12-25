@@ -5,19 +5,24 @@ import { emptyConsultation } from "../lib/consultation";
 test("flat webhook uses exact string contract, follows redirects and requires ok:true",async()=>{
  const old=globalThis.fetch;
  const env={CONSULTATION_WEBHOOK_URL:"https://script.google.com/macros/s/fake/exec",CONSULTATION_WEBHOOK_SECRET:"synthetic-test-only"};
+ const id="3f1c9677-0ce9-4c82-b4bb-141c1c5fb079";
  const data={...emptyConsultation,name:"Test Visitor",phone:"4085550101",projectTypes:["Kitchen remodeling","Painting"]};
  try{
  globalThis.fetch=async(_input,init)=>{
   assert.equal(init?.redirect,"follow");
-  assert.deepEqual(JSON.parse(String(init?.body)),{secret:env.CONSULTATION_WEBHOOK_SECRET,name:data.name,phone:data.phone,email:"",project:"Kitchen remodeling, Painting",city:"",page:"https://formadpb.com/service-areas/palo-alto",utm_source:"test",utm_campaign:"",gclid:""});
+  assert.deepEqual(JSON.parse(String(init?.body)),{secret:env.CONSULTATION_WEBHOOK_SECRET,name:data.name,phone:data.phone,email:"",project:"Kitchen remodeling, Painting",city:"",page:"https://formadpb.com/service-areas/palo-alto",utm_source:"test",utm_campaign:"",gclid:"",lead_id:id,stage:"3",zip:"",planning_stage:"",timeline:"",budget:"",description:"",contact_method:"Email",consent:"Not confirmed"});
   return Response.json({ok:true});
  };
- assert.equal(await sendConsultationWebhook(data,"/service-areas/palo-alto",{utm_source:"test"},env),"accepted");
+ assert.equal(await sendConsultationWebhook(data,"/service-areas/palo-alto",{utm_source:"test"},id,3,false,env),"accepted");
  globalThis.fetch=async()=>Response.json({ok:false});
- assert.equal(await sendConsultationWebhook(data,"/service-areas/palo-alto",{},env),"unconfirmed");
+ assert.equal(await sendConsultationWebhook(data,"/service-areas/palo-alto",{},id,3,false,env),"unconfirmed");
  globalThis.fetch=async()=>Response.json({ok:"true"});
- assert.equal(await sendConsultationWebhook(data,"/service-areas/palo-alto",{},env),"unconfirmed");
- assert.equal(await sendConsultationWebhook(data,"/",{},{}),"unavailable");
+ assert.equal(await sendConsultationWebhook(data,"/service-areas/palo-alto",{},id,3,false,env),"unconfirmed");
+ assert.equal(await sendConsultationWebhook(data,"/",{},id,3,false,{}),"unavailable");
+ globalThis.fetch=async()=>Response.json({ok:true});
+ assert.equal(await sendConsultationWebhook(data,"/",{},id,1,true,env),"unconfirmed");
+ globalThis.fetch=async()=>Response.json({ok:true,upsert:true,lead_id:id,stage:"1"});
+ assert.equal(await sendConsultationWebhook(data,"/",{},id,1,true,env),"accepted");
  }finally{globalThis.fetch=old}
 });
 

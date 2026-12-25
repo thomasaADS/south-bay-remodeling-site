@@ -1,5 +1,4 @@
 import { sendConsultationWebhook } from "@/lib/consultation-webhook";
-import { saveConsultationRow } from "@/lib/consultation-sheet";
 import { parseConsultation, validateConsultation, validateCompactConsultation, consultationSourcePaths, validateContactCapture, isEmailAddress } from "@/lib/consultation";
 import { sendConsultationEmail } from "@/lib/consultation-email";
 import { deliveryMessages } from "@/lib/consultation-delivery";
@@ -73,25 +72,16 @@ export async function POST(request: Request) {
   )
     return invalid("Please refresh and try again.", 400);
 
-  if (staged && useSheet) {
-    const saved = await saveConsultationRow(data, requestId, sourcePath, stage, staged);
-    if (saved !== "saved" && saved !== "unchanged" && saved !== "stale")
-      return reply({status: saved, accepted:false, requestId, storage:"sheet"}, saved === "unavailable" ? 503 : 502);
-    // An unchanged retry may already have been emailed. Reusing its exact
-    // provider key prevents duplicate notifications during Resend's retry window.
-    if (saved !== "stale" && (!staged || stage === 1 || stage === 3)) {
-      const notice = await sendConsultationEmail(data, staged ? requestId + "/stage-" + stage : requestId, process.env, sourcePath, requestId, staged && stage === 3);
-      console.info({ event:"consultation_notification", requestId, stage, status:notice.status });
-    }
-    return reply({status:"accepted", accepted:true, requestId, delivery:"sheet"}, 200);
-  }
   const started = performance.now();
-  // The existing flat webhook is used unchanged for one-shot forms. It does
-  // not prove upsert support, so the staged homepage remains separately gated.
-  const sheetStatus = await sendConsultationWebhook(data, sourcePath, meta);
+  const sheetStatus = await sendConsultationWebhook(data, sourcePath, meta, requestId, stage, staged);
   if (process.env.CONSULTATION_WEBHOOK_URL || process.env.CONSULTATION_WEBHOOK_SECRET)
-    console.info({ event:"consultation_sheet_delivery", requestId, status:sheetStatus });
-  const result = await sendConsultationEmail(data, requestId, process.env, sourcePath);
+    console.info({ event:"consultation_sheet_delivery", requestId, stage, status:sheetStatus });
+  // A stage-2 update that reached the Sheet need not trigger another email.
+  // If it fails, send a clearly labelled update with the original lead reference.
+  // The first and final stage always notify Office. All retries use stage keys.
+  if (staged && stage === 2 && sheetStatus === "accepted")
+    return reply({status:"accepted",accepted:true,requestId,delivery:"sheet"},200);
+  const result = await sendConsultationEmail(data, staged ? requestId + "/stage-" + stage : requestId, process.env, sourcePath, requestId, staged && stage > 1);
   // Fixed categories and opaque request/provider IDs only; never log lead
   // fields, credentials, provider messages, or raw exceptions.
   const diagnostic = {
