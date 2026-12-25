@@ -18,7 +18,7 @@ export default function PrivacyPolicyPage() {
             website, why we use it and the choices available to you.
           </p>
           <div className="legal-meta">
-            <span>Last updated: September 30, 2026</span>
+            <span>Last updated: December 25, 2026</span>
             <span>CA Contractor License #1162108</span>
           </div>
         </header>
@@ -98,8 +98,23 @@ export default function PrivacyPolicyPage() {
               some website functions.
             </p>
             <p>
-              Google&apos;s use of information is governed by its own privacy
-              terms and controls.
+              We also use Microsoft Clarity through Google Tag Manager to help
+              us understand how visitors interact with the website. Clarity can
+              create session recordings and heatmaps from activity such as
+              page views, clicks, scrolling and pointer movements. It may use
+              cookies or similar technologies and process device, browser and
+              interaction information. We use these insights to identify
+              usability issues and improve our website. Please avoid entering
+              sensitive personal information into our forms.
+            </p>
+            <p>
+              Google and Microsoft have their own privacy policies and controls:
+              {" "}<a href="https://policies.google.com/privacy">Google Privacy Policy</a>
+              {" "}and{" "}<a href="https://privacy.microsoft.com/en-us/privacystatement">Microsoft Privacy Statement</a>.
+              When our Cookie preferences control is available, you may use it
+              to allow or reject optional analytics and change your decision
+              later. Your browser settings also provide cookie and storage
+              controls.
             </p>
           </section>
 
