@@ -1,3 +1,4 @@
+import { StagedConsultation } from "./staged-consultation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -470,7 +471,7 @@ export default function Home() {
               <a href={`mailto:${business.email}`}>{business.email}</a>
             </div>
           </div>
-          <ConsultationForm />
+          {process.env.CONSULTATION_SHEET_ENABLED === "true" ? <StagedConsultation /> : <ConsultationForm />}
         </section>
       </main>
       <SeoFooter home />

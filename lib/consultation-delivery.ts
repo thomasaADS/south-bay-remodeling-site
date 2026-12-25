@@ -50,6 +50,9 @@ export async function sendConsultation(
       result.accepted === true
     )
       return { status: "accepted" };
+    if (result.storage === "sheet" && (result.status === "unavailable" || result.status === "unconfirmed")) {
+      return { status: result.status, message: "We couldn’t confirm that your inquiry was saved. Your answers are still here; please contact FORMA before submitting another request." };
+    }
     if (response.status === 503 && result.status === "unavailable")
       return {
         status: "unavailable",

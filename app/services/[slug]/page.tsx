@@ -1,3 +1,4 @@
+import { ConsultationHeroAside } from "../../consultation-hero";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -76,7 +77,7 @@ export default async function ServicePage({ params }: PageProps) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }} />
-      <Navigation />
+      <Navigation localConsultation />
       <main id="main-content" className="content-page">
         <section className="detail-hero">
           <div>
@@ -86,12 +87,14 @@ export default async function ServicePage({ params }: PageProps) {
             <p className="eyebrow">Licensed design-build · CSLB #{business.license}</p>
             <h1>{service.h1}</h1>
             <p>{service.intro}</p>
-            <Link className="button button-primary" href="/#consultation">Book a free consultation</Link>
+            <Link className="button button-primary" href="#consultation">Book a free consultation</Link>
           </div>
+          <ConsultationHeroAside sourcePath={path} projectType={({"kitchen-remodeling":"Kitchen remodeling","bathroom-remodeling":"Bathroom remodeling","home-additions":"Home addition or ADU","landscaping":"Landscaping","interior-exterior-painting":"Painting"} as Record<string,string>)[service.slug]}>
           <figure>
             <CoverImage src={service.image || fallbackImage} alt={service.imageAlt || fallbackAlt} sizes="(max-width: 900px) 100vw, 46vw" priority />
             <figcaption>{service.imageIsProject ? "Completed FORMA project · San Jose, CA" : "Design inspiration shown · Not a completed FORMA project"}</figcaption>
           </figure>
+          </ConsultationHeroAside>
         </section>
 
         <nav className="service-contents" aria-label="On this service page">
@@ -261,13 +264,13 @@ export default async function ServicePage({ params }: PageProps) {
           <h2 id="service-cta-title">Talk to a licensed San Jose contractor about your {lower} project.</h2>
           <address>{business.street}<br />{business.city}, {business.region} {business.postalCode}</address>
           <div>
-            <Link className="button button-primary" href="/#consultation">Book a free consultation</Link>
+            <Link className="button button-primary" href="#consultation">Book a free consultation</Link>
             <a href={`tel:${business.phoneE164}`}>{business.phoneDisplay}</a>
             <a href={`mailto:${business.email}`}>{business.email}</a>
           </div>
         </section>
       </main>
-      <SeoFooter />
+      <SeoFooter localConsultation />
     </>
   );
 }

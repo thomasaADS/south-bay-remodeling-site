@@ -131,7 +131,7 @@ for (const path of paths) {
     for (const item of faq.mainEntity) assert.ok(textOf(main).includes(item.acceptedAnswer.text), `FAQ answer visible: ${path}`);
     assert.ok(wordCount >= 1200, `service page words ${wordCount}: ${path}`);
     // Consultation CTA above the fold and again at the end.
-    const ctas = [...main.matchAll(/href="\/#consultation">Book a free consultation</g)].map((match) => match.index);
+    const ctas = [...main.matchAll(/href="#consultation">Book a free consultation</g)].map((match) => match.index);
     assert.ok(ctas.length >= 2 && ctas[0] < main.indexOf('</h1>') + 1500 && ctas.at(-1) > main.length * 0.9, `CTA top and bottom: ${path}`);
     // Internal links: 2-3 related services, service areas, planning guide.
     const related = main.slice(main.indexOf('class="related-services"'));

@@ -1,3 +1,4 @@
+import { ConsultationHeroAside } from "../consultation-hero";
 import Link from "next/link";
 import { business } from "../business";
 import { CoverImage } from "../cover-image";
@@ -38,7 +39,7 @@ export default function ServiceAreasPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }} />
-      <Navigation />
+      <Navigation localConsultation />
       <main id="main-content" className="content-page">
         <section className="content-hero area-hero">
           <div>
@@ -46,12 +47,14 @@ export default function ServiceAreasPage() {
             <p className="eyebrow">Local by design</p>
             <h1>Remodeling and construction across the South Bay.</h1>
             <p>FORMA Design + Build is based in San Jose and works with homeowners throughout the South Bay. Project planning is shaped around the property, scope and requirements of the city where the work will take place.</p>
-            <Link className="button button-primary" href="/#consultation">Book a free consultation</Link>
+            <Link className="button button-primary" href="#consultation">Book a free consultation</Link>
           </div>
+          <ConsultationHeroAside sourcePath={"/service-areas"}>
           <figure>
             <CoverImage src="/images/hero-indoor-outdoor.webp" alt="Kitchen opening to a California courtyard through wide glass doors (design inspiration)" sizes="(max-width: 900px) 100vw, 45vw" priority />
             <figcaption>Based in San Jose · Serving the South Bay</figcaption>
           </figure>
+          </ConsultationHeroAside>
         </section>
 
         <section className="area-directory">
@@ -87,7 +90,7 @@ export default function ServiceAreasPage() {
           <div><a href={`tel:${business.phoneE164}`}>{business.phoneDisplay}</a><a href={`mailto:${business.email}`}>{business.email}</a></div>
         </section>
       </main>
-      <SeoFooter />
+      <SeoFooter localConsultation />
     </>
   );
 }

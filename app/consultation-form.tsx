@@ -136,9 +136,9 @@ export function ConsultationForm() {
     setPending(true);
     setMessage("");
     try {
-      attempt.current = consultationAttempt(attempt.current, data);
+      attempt.current = consultationAttempt(attempt.current, { ...data, sourcePath: "/" });
       requestId.current = attempt.current.requestId;
-      const result = await sendConsultation(data, requestId.current);
+      const result = await sendConsultation({ ...data, sourcePath: "/" }, requestId.current);
       if (result.status === "invalid") {
         setMessage(result.message);
         return;
@@ -153,9 +153,6 @@ export function ConsultationForm() {
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({
           event: "generate_lead",
-          form_name: "project_consultation",
-          project_city: data.city,
-          project_types: data.projectTypes.join(", "),
         });
       } catch {
         // Analytics is optional.
@@ -177,7 +174,7 @@ export function ConsultationForm() {
 
   if (sent)
     return (
-      <div className="consultation-form form-success" role="status">
+      <div data-clarity-mask="true" className="consultation-form form-success" role="status">
         <p className="eyebrow">A new beginning</p>
         <h3 ref={titleRef} tabIndex={-1}>
           Your request has been submitted.
@@ -192,6 +189,7 @@ export function ConsultationForm() {
 
   return (
     <form
+      data-clarity-mask="true"
       className="consultation-form"
       onSubmit={submit}
       noValidate
