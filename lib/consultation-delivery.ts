@@ -20,7 +20,7 @@ export function consultationAttempt(
 }
 
 export type SubmissionResult =
-  | { status: "accepted" }
+  | { status: "accepted"; delivery?: "sheet" | "email" | "both" }
   | { status: "unavailable" | "unconfirmed"; message: string }
   | { status: "invalid"; message: string };
 
@@ -49,7 +49,7 @@ export async function sendConsultation(
       result.status === "accepted" &&
       result.accepted === true
     )
-      return { status: "accepted" };
+      return result.delivery === "sheet" || result.delivery === "email" || result.delivery === "both" ? { status: "accepted", delivery: result.delivery } : { status: "accepted" };
     if (result.storage === "sheet" && (result.status === "unavailable" || result.status === "unconfirmed")) {
       return { status: result.status, message: "We couldn’t confirm that your inquiry was saved. Your answers are still here; please contact FORMA before submitting another request." };
     }
@@ -69,4 +69,10 @@ export async function sendConsultation(
     // A transport or response-body failure cannot prove non-delivery.
   }
   return { status: "unconfirmed", message: deliveryMessages.unconfirmed };
+}
+
+export function pageConsultationAttribution() {
+  if (typeof window === "undefined") return {};
+  const params = new URLSearchParams(window.location.search);
+  return {utm_source:params.get("utm_source") || "",utm_campaign:params.get("utm_campaign") || "",gclid:params.get("gclid") || ""};
 }

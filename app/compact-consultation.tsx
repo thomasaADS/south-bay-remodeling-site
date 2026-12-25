@@ -3,7 +3,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import { business } from "./business";
 import { projectTypes, emptyConsultation, validateCompactConsultation } from "@/lib/consultation";
-import { consultationAttempt, sendConsultation, type ConsultationAttempt } from "@/lib/consultation-delivery";
+import { consultationAttempt, sendConsultation, pageConsultationAttribution, type ConsultationAttempt } from "@/lib/consultation-delivery";
 
 export function CompactConsultation({ sourcePath, projectType = "" }: { sourcePath: string; projectType?: string }) {
   const [name, setName] = useState("");
@@ -14,13 +14,14 @@ export function CompactConsultation({ sourcePath, projectType = "" }: { sourcePa
   const [message, setMessage] = useState("");
   const [pending, setPending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [acceptedDelivery, setAcceptedDelivery] = useState<"sheet" | "email" | "both">("email");
   const [uncertain, setUncertain] = useState(false);
   const sending = useRef(false);
   const attempt = useRef<ConsultationAttempt | null>(null);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (sending.current || sent || uncertain) return;
-    const data = { ...emptyConsultation, name: name.trim(), phone: phone.trim(), projectTypes: type ? [type] : [], contactMethod: "Phone", consent, website, sourcePath, kind: "short" };
+    const data = { ...emptyConsultation, name: name.trim(), phone: phone.trim(), projectTypes: type ? [type] : [], contactMethod: "Phone", consent, website, sourcePath, kind: "short", ...pageConsultationAttribution() };
     const errors = validateCompactConsultation(data);
     if (Object.keys(errors).length) { setMessage(Object.values(errors)[0] || "Please check your answers."); return; }
     sending.current = true; setPending(true); setMessage("");
@@ -32,6 +33,7 @@ export function CompactConsultation({ sourcePath, projectType = "" }: { sourcePa
         if (result.status === "unconfirmed") setUncertain(true);
         return;
       }
+      setAcceptedDelivery(result.delivery || "email");
       setSent(true); setName(""); setPhone(""); setWebsite("");
       try {
         window.dataLayer = window.dataLayer || [];
@@ -39,7 +41,7 @@ export function CompactConsultation({ sourcePath, projectType = "" }: { sourcePa
       } catch { /* An accepted request must not become a form error. */ }
     } finally { sending.current = false; setPending(false); }
   }
-  if (sent) return <div className="consultation-form compact-form" role="status"><h3>Thank you for your request.</h3><p>Our email service has accepted your request for delivery to FORMA.</p></div>;
+  if (sent) return <div className="consultation-form compact-form" role="status"><h3>Thank you for your request.</h3><p>{acceptedDelivery === "sheet" ? "Your inquiry has been saved for FORMA." : acceptedDelivery === "both" ? "Your inquiry has been saved and accepted for email delivery to FORMA." : "Our email service has accepted your request for delivery to FORMA."}</p></div>;
   return (
     <form data-clarity-mask="true" className="consultation-form compact-form" aria-labelledby="compact-form-title" onSubmit={submit}>
       <h3 id="compact-form-title">Let’s talk about your project.</h3>

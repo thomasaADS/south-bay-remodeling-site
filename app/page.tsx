@@ -471,7 +471,7 @@ export default function Home() {
               <a href={`mailto:${business.email}`}>{business.email}</a>
             </div>
           </div>
-          {process.env.CONSULTATION_SHEET_ENABLED === "true" ? <StagedConsultation /> : <ConsultationForm />}
+          {process.env.CONSULTATION_SHEET_STAGED_ENABLED === "true" ? <StagedConsultation /> : <ConsultationForm />}
         </section>
       </main>
       <SeoFooter home />

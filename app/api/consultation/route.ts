@@ -1,3 +1,4 @@
+import { sendConsultationWebhook } from "@/lib/consultation-webhook";
 import { saveConsultationRow } from "@/lib/consultation-sheet";
 import { parseConsultation, validateConsultation, validateCompactConsultation, consultationSourcePaths, validateContactCapture, isEmailAddress } from "@/lib/consultation";
 import { sendConsultationEmail } from "@/lib/consultation-email";
@@ -51,7 +52,7 @@ export async function POST(request: Request) {
   const short = meta.kind === "short";
   const staged = meta.kind === "staged";
   const stage = staged ? Number(meta.stage) : 3;
-  const useSheet = process.env.CONSULTATION_SHEET_ENABLED === "true";
+  const useSheet = process.env.CONSULTATION_SHEET_STAGED_ENABLED === "true";
   if (meta.kind !== undefined && !short && !staged) return invalid("Please check your request.", 400);
   const sourcePath = meta.sourcePath === undefined && !short ? "/" : meta.sourcePath;
   if (typeof sourcePath !== "string" || !consultationSourcePaths.includes(sourcePath) || (short && sourcePath === "/") || (!short && sourcePath !== "/"))
@@ -72,7 +73,7 @@ export async function POST(request: Request) {
   )
     return invalid("Please refresh and try again.", 400);
 
-  if (useSheet) {
+  if (staged && useSheet) {
     const saved = await saveConsultationRow(data, requestId, sourcePath, stage, staged);
     if (saved !== "saved" && saved !== "unchanged" && saved !== "stale")
       return reply({status: saved, accepted:false, requestId, storage:"sheet"}, saved === "unavailable" ? 503 : 502);
@@ -82,9 +83,14 @@ export async function POST(request: Request) {
       const notice = await sendConsultationEmail(data, staged ? requestId + "/stage-" + stage : requestId, process.env, sourcePath, requestId, staged && stage === 3);
       console.info({ event:"consultation_notification", requestId, stage, status:notice.status });
     }
-    return reply({status:"accepted", accepted:true, requestId}, 200);
+    return reply({status:"accepted", accepted:true, requestId, delivery:"sheet"}, 200);
   }
   const started = performance.now();
+  // The existing flat webhook is used unchanged for one-shot forms. It does
+  // not prove upsert support, so the staged homepage remains separately gated.
+  const sheetStatus = await sendConsultationWebhook(data, sourcePath, meta);
+  if (process.env.CONSULTATION_WEBHOOK_URL || process.env.CONSULTATION_WEBHOOK_SECRET)
+    console.info({ event:"consultation_sheet_delivery", requestId, status:sheetStatus });
   const result = await sendConsultationEmail(data, requestId, process.env, sourcePath);
   // Fixed categories and opaque request/provider IDs only; never log lead
   // fields, credentials, provider messages, or raw exceptions.
@@ -97,8 +103,10 @@ export async function POST(request: Request) {
   };
   if (result.status === "accepted") console.info(diagnostic);
   else console.warn(diagnostic);
-  if (result.status === "accepted")
-    return reply({ status: "accepted", accepted: true, requestId }, 200);
+  if (result.status === "accepted" || sheetStatus === "accepted")
+    return reply({ status: "accepted", accepted: true, requestId, ...((process.env.CONSULTATION_WEBHOOK_URL || process.env.CONSULTATION_WEBHOOK_SECRET) ? {
+      delivery: sheetStatus === "accepted" ? (result.status === "accepted" ? "both" : "sheet") : "email",
+    } : {}) }, 200);
   return reply({
     status: result.status,
     accepted: false,

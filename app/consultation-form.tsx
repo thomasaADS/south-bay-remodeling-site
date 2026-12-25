@@ -15,6 +15,7 @@ import {
 import {
   consultationAttempt,
   deliveryMessages,
+  pageConsultationAttribution,
   sendConsultation,
   type ConsultationAttempt,
   type SubmissionResult,
@@ -33,6 +34,7 @@ export function ConsultationForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [pending, setPending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [acceptedDelivery, setAcceptedDelivery] = useState<"sheet" | "email" | "both">("email");
   const [message, setMessage] = useState("");
   const [deliveryHold, setDeliveryHold] = useState<
     (Extract<SubmissionResult, { status: "unavailable" | "unconfirmed" }> & {
@@ -136,9 +138,9 @@ export function ConsultationForm() {
     setPending(true);
     setMessage("");
     try {
-      attempt.current = consultationAttempt(attempt.current, { ...data, sourcePath: "/" });
+      attempt.current = consultationAttempt(attempt.current, { ...data, sourcePath: "/", ...pageConsultationAttribution() });
       requestId.current = attempt.current.requestId;
-      const result = await sendConsultation({ ...data, sourcePath: "/" }, requestId.current);
+      const result = await sendConsultation({ ...data, sourcePath: "/", ...pageConsultationAttribution() }, requestId.current);
       if (result.status === "invalid") {
         setMessage(result.message);
         return;
@@ -158,6 +160,7 @@ export function ConsultationForm() {
         // Analytics is optional.
       }
       moved.current = true;
+      setAcceptedDelivery(result.delivery || "email");
       setSent(true);
       setData({ ...emptyConsultation });
     } catch {
@@ -180,8 +183,7 @@ export function ConsultationForm() {
           Your request has been submitted.
         </h3>
         <p>
-          Thank you for sharing your plans. Our email service has accepted your
-          request for delivery to FORMA. If you need to confirm receipt, please{" "}
+          Thank you for sharing your plans. {acceptedDelivery === "sheet" ? "Your inquiry has been saved for FORMA." : acceptedDelivery === "both" ? "Your inquiry has been saved and accepted for email delivery to FORMA." : "Our email service has accepted your request for delivery to FORMA."} If you need to confirm receipt, please{" "}
           <a href={`tel:${business.phoneE164}`}>call {business.phoneDisplay}</a>.
         </p>
       </div>
