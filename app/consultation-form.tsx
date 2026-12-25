@@ -15,6 +15,7 @@ import {
 import {
   consultationAttempt,
   deliveryMessages,
+  pageConsultationAttribution,
   sendConsultation,
   type ConsultationAttempt,
   type SubmissionResult,
@@ -33,6 +34,7 @@ export function ConsultationForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [pending, setPending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [acceptedDelivery, setAcceptedDelivery] = useState<"sheet" | "email" | "both">("email");
   const [message, setMessage] = useState("");
   const [deliveryHold, setDeliveryHold] = useState<
     (Extract<SubmissionResult, { status: "unavailable" | "unconfirmed" }> & {
@@ -136,9 +138,9 @@ export function ConsultationForm() {
     setPending(true);
     setMessage("");
     try {
-      attempt.current = consultationAttempt(attempt.current, data);
+      attempt.current = consultationAttempt(attempt.current, { ...data, sourcePath: "/", ...pageConsultationAttribution() });
       requestId.current = attempt.current.requestId;
-      const result = await sendConsultation(data, requestId.current);
+      const result = await sendConsultation({ ...data, sourcePath: "/", ...pageConsultationAttribution() }, requestId.current);
       if (result.status === "invalid") {
         setMessage(result.message);
         return;
@@ -153,14 +155,12 @@ export function ConsultationForm() {
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({
           event: "generate_lead",
-          form_name: "project_consultation",
-          project_city: data.city,
-          project_types: data.projectTypes.join(", "),
         });
       } catch {
         // Analytics is optional.
       }
       moved.current = true;
+      setAcceptedDelivery(result.delivery || "email");
       setSent(true);
       setData({ ...emptyConsultation });
     } catch {
@@ -177,14 +177,13 @@ export function ConsultationForm() {
 
   if (sent)
     return (
-      <div className="consultation-form form-success" role="status">
+      <div data-clarity-mask="true" className="consultation-form form-success" role="status">
         <p className="eyebrow">A new beginning</p>
         <h3 ref={titleRef} tabIndex={-1}>
           Your request has been submitted.
         </h3>
         <p>
-          Thank you for sharing your plans. Our email service has accepted your
-          request for delivery to FORMA. If you need to confirm receipt, please{" "}
+          Thank you for sharing your plans. {acceptedDelivery === "sheet" ? "Your inquiry has been saved for FORMA." : acceptedDelivery === "both" ? "Your inquiry has been saved and accepted for email delivery to FORMA." : "Our email service has accepted your request for delivery to FORMA."} If you need to confirm receipt, please{" "}
           <a href={`tel:${business.phoneE164}`}>call {business.phoneDisplay}</a>.
         </p>
       </div>
@@ -192,6 +191,7 @@ export function ConsultationForm() {
 
   return (
     <form
+      data-clarity-mask="true"
       className="consultation-form"
       onSubmit={submit}
       noValidate

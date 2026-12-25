@@ -19,7 +19,7 @@ const menu = [
 // These links stay in the mobile menu and the footer at every width.
 const wideOnly = new Set(["/remodeling-planning-guide", "/guides", "/#approach"]);
 
-export function Navigation() {
+export function Navigation({ localConsultation = false }: { localConsultation?: boolean } = {}) {
   const menuRef = useRef<HTMLDetailsElement>(null);
   const summaryRef = useRef<HTMLElement>(null);
   function closeMenu() {
@@ -57,7 +57,7 @@ export function Navigation() {
           </Link>
         ))}
       </nav>
-      <Link className="header-contact" href="/#consultation" onClick={closeMenu}>
+      <Link className="header-contact" href={localConsultation ? "#consultation" : "/#consultation"} onClick={closeMenu}>
         Book a free consultation
       </Link>
       <details
@@ -91,7 +91,7 @@ export function Navigation() {
           >
             Instagram
           </a>
-          <Link href="/#consultation" onClick={closeMenu}>
+          <Link href={localConsultation ? "#consultation" : "/#consultation"} onClick={closeMenu}>
             Book a free consultation
           </Link>
         </nav>

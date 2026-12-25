@@ -1,3 +1,4 @@
+import { ConsultationHeroAside } from "../consultation-hero";
 import Link from "next/link";
 import { pageMetadata, serializeJsonLd, webPageSchema, breadcrumbSchema } from "../seo";
 import { CoverImage } from "../cover-image";
@@ -30,7 +31,7 @@ export default function ServicesPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }} />
-      <Navigation />
+      <Navigation localConsultation />
       <main id="main-content" className="content-page">
         <section className="content-hero">
           <div>
@@ -38,12 +39,14 @@ export default function ServicesPage() {
             <p className="eyebrow">South Bay remodeling services</p>
             <h1>Home remodeling services in San Jose</h1>
             <p>Explore the planning and construction considerations behind each FORMA service. Every project begins with the property, the people who live there and a clear understanding of the scope.</p>
-            <Link className="button button-primary" href="/#consultation">Book a free consultation</Link>
+            <Link className="button button-primary" href="#consultation">Book a free consultation</Link>
           </div>
+          <ConsultationHeroAside sourcePath={"/services"}>
           <figure>
             <CoverImage src="/images/hero-indoor-outdoor.webp" alt="Kitchen opening to a California courtyard through wide glass doors (design inspiration)" sizes="(max-width: 900px) 100vw, 45vw" priority />
             <figcaption>Design inspiration · South Bay living</figcaption>
           </figure>
+          </ConsultationHeroAside>
         </section>
 
         <section className="planning-context">
@@ -68,7 +71,7 @@ export default function ServicesPage() {
           </div>
         </section>
       </main>
-      <SeoFooter />
+      <SeoFooter localConsultation />
     </>
   );
 }

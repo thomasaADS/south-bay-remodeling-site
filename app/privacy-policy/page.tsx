@@ -18,7 +18,7 @@ export default function PrivacyPolicyPage() {
             website, why we use it and the choices available to you.
           </p>
           <div className="legal-meta">
-            <span>Last updated: September 30, 2026</span>
+            <span>Last updated: December 25, 2026</span>
             <span>CA Contractor License #1162108</span>
           </div>
         </header>
@@ -80,6 +80,16 @@ export default function PrivacyPolicyPage() {
               information or other sensitive personal information.
             </p>
             <p>
+              Some consultation forms may save an inquiry as soon as you submit
+              the contact-information step, before you finish other project
+              questions. If enabled, we may keep the submitted name, phone
+              number, originating page and later project details together in
+              our inquiry records. We may use service providers, including
+              email and Google Sheets, to securely store and manage those records
+              and help respond to you. Submitting a consultation inquiry is not
+              an opt-in to unrelated marketing.
+            </p>
+            <p>
               When you submit the form, you authorize FORMA to contact you about
               that inquiry using the contact information and method you provide.
               See our <Link href="/terms-of-use">Terms of Use</Link> for the form-use
@@ -98,8 +108,23 @@ export default function PrivacyPolicyPage() {
               some website functions.
             </p>
             <p>
-              Google&apos;s use of information is governed by its own privacy
-              terms and controls.
+              We also use Microsoft Clarity through Google Tag Manager to help
+              us understand how visitors interact with the website. Clarity can
+              create session recordings and heatmaps from activity such as
+              page views, clicks, scrolling and pointer movements. It may use
+              cookies or similar technologies and process device, browser and
+              interaction information. We use these insights to identify
+              usability issues and improve our website. Please avoid entering
+              sensitive personal information into our forms.
+            </p>
+            <p>
+              Google and Microsoft have their own privacy policies and controls:
+              {" "}<a href="https://policies.google.com/privacy">Google Privacy Policy</a>
+              {" "}and{" "}<a href="https://privacy.microsoft.com/en-us/privacystatement">Microsoft Privacy Statement</a>.
+              When our Cookie preferences control is available, you may use it
+              to allow or reject optional analytics and change your decision
+              later. Your browser settings also provide cookie and storage
+              controls.
             </p>
           </section>
 
