@@ -14,7 +14,7 @@
  */
 
 import { useEffect, useRef, useState } from "react";
-import { SocialBrandIcon } from "./social-brand-icon";
+import { SocialStampLinks } from "./social-brand-icon";
 import { business } from "./business";
 
 // Browser key, restricted by HTTP referrer and to Maps JavaScript API + Places UI Kit.
@@ -158,11 +158,7 @@ export function GoogleReviews() {
             <span aria-hidden="true">★</span> {open ? "Hide Google reviews" : "Show Google reviews"}
           </button>
         )}
-        <a className="social-brand-link" href={reviewsUrl} target="_blank" rel="noopener noreferrer" aria-label="Read reviews on Google (opens in a new tab)">
-          <SocialBrandIcon brand="google"/> Read reviews on Google
-        </a>
-        <a className="social-brand-link" href={business.yelp} target="_blank" rel="noopener noreferrer"><SocialBrandIcon brand="yelp"/>Find FORMA on Yelp</a>
-        <a className="social-brand-link" href={business.instagram} target="_blank" rel="noopener noreferrer"><SocialBrandIcon brand="instagram"/>Follow @formadpb</a>
+        <SocialStampLinks googleHref={reviewsUrl}/>
       </div>
 
       {!failed && (

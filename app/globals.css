@@ -3518,28 +3518,38 @@ h2 {
 
 /* Team discovery and business profile links; preserve existing contact actions. */
 .forma-team-link { display:inline-block; color:var(--forest); border-bottom:1px solid var(--gold); padding-bottom:5px; font-weight:650; margin-top:10px; }
-.footer-social { display:grid; gap:8px; margin-top:12px; }
 .compact-social-links { display:flex; flex-wrap:wrap; gap:8px 14px; }
 @media (min-width: 1341px) and (max-width: 1550px) { .desktop-nav a.nav-wide-only { display:none; } }
 
-/* Brand-icon treatment for official external business profiles. */
-.social-brand-icon { width:30px; height:30px; min-width:30px; flex:0 0 30px; display:inline-grid; place-items:center; border-radius:8px; background:#fff; color:#4285f4; vertical-align:middle; border:1px solid rgba(16,43,36,.09); }
-.social-brand-icon svg { width:20px; height:20px; display:block; }
+
+/* A compact, reusable social stamp row: links retain descriptive accessible names. */
+.social-stamps { display:flex; flex-wrap:wrap; align-items:center; gap:10px; width:fit-content; max-width:100%; }
+.social-stamps .social-stamp-link { display:inline-flex; align-items:center; justify-content:center; flex:0 0 46px; width:46px; height:46px; min-height:46px; border:1px solid rgba(16,43,36,.11); padding:3px; background:transparent; border-radius:12px; text-decoration:none; box-shadow:none; transition:transform .15s ease, background-color .15s ease, border-color .15s ease; }
+.social-stamps .social-stamp-link:hover { background:rgba(216,181,104,.13); border-color:var(--gold); transform:translateY(-2px); }
+.social-stamps .social-stamp-link:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+.social-brand-icon { width:38px; height:38px; min-width:38px; flex:0 0 38px; display:inline-grid; place-items:center; border-radius:9px; background:#fff; color:#4285f4; vertical-align:middle; border:1px solid rgba(16,43,36,.08); }
+.social-brand-icon svg { width:24px; height:24px; display:block; }
 .social-brand-icon--yelp { color:#d32323; }
 .social-brand-icon--instagram { color:#fff; background:radial-gradient(circle at 27% 100%,#ffd05b 0%,#f77737 24%,#e4405f 48%,#c13584 72%,#833ab4 100%); border:0; }
-.social-brand-icon--instagram svg { width:18px; height:18px; }
-.social-brand-link { display:inline-flex; align-items:center; gap:9px; min-width:0; }
-.proof-social-links { display:flex; flex-wrap:wrap; gap:12px 24px; align-items:center; }
-.footer-social { display:grid; gap:8px; margin-top:13px; }
-.footer-social .social-brand-link { gap:10px; width:fit-content; font-weight:600; line-height:1.4; }
-.footer-social .social-brand-icon { color:#4285f4; background:#fff; }
+.social-brand-icon--instagram svg { width:22px; height:22px; }
+.footer-social { margin-top:16px; }
+.footer-social .social-stamp-link,.home-social-stamps .social-stamp-link { border-color:rgba(255,255,255,.24); }
 .footer-social .social-brand-icon--yelp { color:#d32323; }
-.footer-social .social-brand-icon--instagram { color:#fff; background:radial-gradient(circle at 27% 100%,#ffd05b,#f77737 25%,#e4405f 50%,#833ab4 100%); }
-.footer-social .social-brand-link > span:last-child { overflow-wrap:anywhere; font-size:inherit; }
-.google-reviews-actions .social-brand-icon { margin-block:2px; }
-.compact-social-links .social-brand-icon { width:25px; height:25px; min-width:25px; flex-basis:25px; border-radius:6px; }
-.compact-social-links .social-brand-icon svg { width:17px; height:17px; }
-.team-social-icon .social-brand-icon { width:40px; height:40px; flex-basis:40px; }
-.team-social-icon .social-brand-icon svg { width:24px; height:24px; }
-.mobile-menu nav .social-brand-link { display:flex; }
-.direct-contact .social-brand-link { display:inline-flex; }
+.footer-social .social-brand-icon--instagram { color:#fff; }
+.footer-social .social-brand-icon--google { color:#4285f4; }
+.google-reviews-actions .social-stamps { gap:10px; padding:0; }
+.google-reviews-actions .social-stamp-link,.proof-social-links .social-stamp-link,.direct-contact .social-stamp-link { border:1px solid rgba(16,43,36,.11); padding:3px; }
+.direct-contact .home-social-stamps .social-stamp-link { border-color:rgba(255,255,255,.24); }
+.home-social-stamps { flex:0 0 100%; margin-top:5px; }
+.compact-social-links { align-items:center; gap:12px; }
+.compact-social-links .compact-team-link { font-weight:600; }
+.team-social-panel .team-social-stamps { margin-top:16px; gap:12px; }
+.team-social-panel .social-stamp-link { display:inline-flex; grid-template-columns:none; gap:0; border:1px solid var(--line); padding:3px; }
+.team-social-panel .social-stamp-link:last-child { border:1px solid var(--line); }
+.mobile-menu nav .menu-social-stamps { margin:12px 0; }
+.mobile-menu nav .social-stamps .social-stamp-link { display:inline-flex; min-height:46px; border:1px solid var(--line); padding:3px; margin:0; width:46px; }
+@media(prefers-reduced-motion:reduce){.social-stamps .social-stamp-link { transition:none; }.social-stamps .social-stamp-link:hover { transform:none; }}
+/* Keep the stamps in one row when the footer is shared across tablet layouts. */
+@media (min-width:701px) and (max-width:1100px) {
+  .footer-links { grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 40px; }
+}
