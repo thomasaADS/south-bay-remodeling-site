@@ -3521,3 +3521,25 @@ h2 {
 .footer-social { display:grid; gap:8px; margin-top:12px; }
 .compact-social-links { display:flex; flex-wrap:wrap; gap:8px 14px; }
 @media (min-width: 1341px) and (max-width: 1550px) { .desktop-nav a.nav-wide-only { display:none; } }
+
+/* Brand-icon treatment for official external business profiles. */
+.social-brand-icon { width:30px; height:30px; min-width:30px; flex:0 0 30px; display:inline-grid; place-items:center; border-radius:8px; background:#fff; color:#4285f4; vertical-align:middle; border:1px solid rgba(16,43,36,.09); }
+.social-brand-icon svg { width:20px; height:20px; display:block; }
+.social-brand-icon--yelp { color:#d32323; }
+.social-brand-icon--instagram { color:#fff; background:radial-gradient(circle at 27% 100%,#ffd05b 0%,#f77737 24%,#e4405f 48%,#c13584 72%,#833ab4 100%); border:0; }
+.social-brand-icon--instagram svg { width:18px; height:18px; }
+.social-brand-link { display:inline-flex; align-items:center; gap:9px; min-width:0; }
+.proof-social-links { display:flex; flex-wrap:wrap; gap:12px 24px; align-items:center; }
+.footer-social { display:grid; gap:8px; margin-top:13px; }
+.footer-social .social-brand-link { gap:10px; width:fit-content; font-weight:600; line-height:1.4; }
+.footer-social .social-brand-icon { color:#4285f4; background:#fff; }
+.footer-social .social-brand-icon--yelp { color:#d32323; }
+.footer-social .social-brand-icon--instagram { color:#fff; background:radial-gradient(circle at 27% 100%,#ffd05b,#f77737 25%,#e4405f 50%,#833ab4 100%); }
+.footer-social .social-brand-link > span:last-child { overflow-wrap:anywhere; font-size:inherit; }
+.google-reviews-actions .social-brand-icon { margin-block:2px; }
+.compact-social-links .social-brand-icon { width:25px; height:25px; min-width:25px; flex-basis:25px; border-radius:6px; }
+.compact-social-links .social-brand-icon svg { width:17px; height:17px; }
+.team-social-icon .social-brand-icon { width:40px; height:40px; flex-basis:40px; }
+.team-social-icon .social-brand-icon svg { width:24px; height:24px; }
+.mobile-menu nav .social-brand-link { display:flex; }
+.direct-contact .social-brand-link { display:inline-flex; }

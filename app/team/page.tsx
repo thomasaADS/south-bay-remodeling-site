@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SocialBrandIcon } from "../social-brand-icon";
 import Link from "next/link";
 import { business, businessId, siteUrl } from "../business";
 import { breadcrumbSchema, pageMetadata, serializeJsonLd, webPageSchema } from "../seo";
@@ -27,7 +28,7 @@ export default function TeamPage() {
         <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span aria-current="page">Our team</span></nav>
         <div className="team-opening-grid">
           <div><p className="eyebrow">The people behind FORMA</p><h1>Good homes start<br className="team-desktop-break"/> with good people.</h1></div>
-          <div className="team-opening-copy"><p>Meet Avihou Avraham and Avnet Josef, partners at FORMA Design + Build. A decade of experience in the U.S. construction industry shapes our approach to residential remodeling in San Jose and the South Bay.</p><span>California licensed contractor · CSLB #{business.license}</span></div>
+          <div className="team-opening-copy"><p>Meet Avihou Avraham and Avnet Josef, partners at FORMA Design + Build. A decade of experience in the U.S. construction industry shapes our approach to residential remodeling throughout the Bay Area.</p><span>California licensed contractor · CSLB #{business.license}</span></div>
         </div>
         <div className="team-grid">
         {team.map((person) => <article className="team-card" key={person.slug}>
@@ -42,7 +43,7 @@ export default function TeamPage() {
       </section>
       <section className="team-trust">
         <div><p className="eyebrow">Build with confidence</p><h2>One connected team.</h2><p>From kitchen and bathroom remodels to home additions and full-home renovations, FORMA brings design and construction together. Explore our completed work, or speak directly with a member of our team to start planning.</p><div className="team-trust-links"><Link href="/projects">Explore completed projects <TeamIcon name="arrow"/></Link><Link href="/services">Explore our services <TeamIcon name="arrow"/></Link><Link href="/#consultation">Book a free consultation <TeamIcon name="arrow"/></Link></div></div>
-        <div className="team-social-panel"><h3>Explore FORMA online</h3>{businessProfiles.map((profile)=><a key={profile.name} href={profile.href} target="_blank" rel="noopener noreferrer"><span className="team-social-icon"><TeamIcon name={profile.icon}/></span><span><strong>{profile.name}</strong><small>{profile.detail}</small></span><TeamIcon name="arrow"/></a>)}</div>
+        <div className="team-social-panel"><h3>Explore FORMA online</h3>{businessProfiles.map((profile)=><a key={profile.name} href={profile.href} target="_blank" rel="noopener noreferrer"><span className="team-social-icon"><SocialBrandIcon brand={profile.icon}/></span><span><strong>{profile.name}</strong><small>{profile.detail}</small></span><TeamIcon name="arrow"/></a>)}</div>
       </section>
     </main>
     <SeoFooter/>

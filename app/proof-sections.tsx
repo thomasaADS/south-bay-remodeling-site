@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SocialBrandIcon } from "./social-brand-icon";
 import Link from "next/link";
 import { business, siteUrl } from "./business";
 import { projects, reviews, type Project, type ProjectVideo, type Review } from "./proof";
@@ -102,7 +103,7 @@ export function ReviewsSection({ service, city, all, heading, withVideo = false,
           </figure>
         ))}
       </div>
-      <p className="proof-more"><a href={business.yelp} target="_blank" rel="noopener noreferrer">Find FORMA on Yelp</a>{" · "}<a href={business.googleMapsUrl} target="_blank" rel="noopener noreferrer">Read Google reviews</a>{" · "}<a href={business.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></p>
+      <div className="proof-more proof-social-links"><a className="social-brand-link" href={business.yelp} target="_blank" rel="noopener noreferrer"><SocialBrandIcon brand="yelp"/>Find FORMA on Yelp</a><a className="social-brand-link" href={business.googleMapsUrl} target="_blank" rel="noopener noreferrer"><SocialBrandIcon brand="google"/>Read Google reviews</a><a className="social-brand-link" href={business.instagram} target="_blank" rel="noopener noreferrer"><SocialBrandIcon brand="instagram"/>Instagram</a></div>
       {moreLink && <p className="proof-more"><Link href="/projects">See our work and client reviews</Link></p>}
     </section>
   );

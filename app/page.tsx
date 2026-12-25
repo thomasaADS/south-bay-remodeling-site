@@ -1,4 +1,5 @@
 import { StagedConsultation } from "./staged-consultation";
+import { SocialBrandIcon } from "./social-brand-icon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -471,9 +472,9 @@ export default function Home() {
               <a href={`tel:${business.phoneE164}`}>Call {business.phoneDisplay}</a>
               <a href={`mailto:${business.email}`}>{business.email}</a>
               <Link href="/team">Meet our team</Link>
-              <a href={business.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
-              <a href={business.googleMapsUrl} target="_blank" rel="noopener noreferrer">Google</a>
-              <a href={business.yelp} target="_blank" rel="noopener noreferrer">Yelp</a>
+              <a className="social-brand-link" href={business.instagram} target="_blank" rel="noopener noreferrer"><SocialBrandIcon brand="instagram"/>Instagram</a>
+              <a className="social-brand-link" href={business.googleMapsUrl} target="_blank" rel="noopener noreferrer"><SocialBrandIcon brand="google"/>Google</a>
+              <a className="social-brand-link" href={business.yelp} target="_blank" rel="noopener noreferrer"><SocialBrandIcon brand="yelp"/>Yelp</a>
             </div>
           </div>
           {process.env.CONSULTATION_SHEET_STAGED_ENABLED === "true" ? <StagedConsultation /> : <ConsultationForm />}
