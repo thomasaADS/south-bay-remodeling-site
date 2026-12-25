@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { siteUrl } from "./business";
+import { business, siteUrl } from "./business";
 import { projects, reviews, type Project, type ProjectVideo, type Review } from "./proof";
 
 /** Which items a page shows: one service's, the homepage highlights, or everything. */
@@ -102,6 +102,7 @@ export function ReviewsSection({ service, city, all, heading, withVideo = false,
           </figure>
         ))}
       </div>
+      <p className="proof-more"><a href={business.yelp} target="_blank" rel="noopener noreferrer">Find FORMA on Yelp</a>{" · "}<a href={business.googleMapsUrl} target="_blank" rel="noopener noreferrer">Read Google reviews</a>{" · "}<a href={business.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></p>
       {moreLink && <p className="proof-more"><Link href="/projects">See our work and client reviews</Link></p>}
     </section>
   );

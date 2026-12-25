@@ -234,6 +234,7 @@ export default function Home() {
                 simpler path, clearer decisions and a finished result that feels
                 considered from every angle.
               </p>
+              <Link className="forma-team-link" href="/team">Meet the people behind FORMA →</Link>
             </div>
           </div>
         </section>
@@ -469,6 +470,10 @@ export default function Home() {
             <div className="direct-contact" aria-label="Direct contact options">
               <a href={`tel:${business.phoneE164}`}>Call {business.phoneDisplay}</a>
               <a href={`mailto:${business.email}`}>{business.email}</a>
+              <Link href="/team">Meet our team</Link>
+              <a href={business.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+              <a href={business.googleMapsUrl} target="_blank" rel="noopener noreferrer">Google</a>
+              <a href={business.yelp} target="_blank" rel="noopener noreferrer">Yelp</a>
             </div>
           </div>
           {process.env.CONSULTATION_SHEET_STAGED_ENABLED === "true" ? <StagedConsultation /> : <ConsultationForm />}

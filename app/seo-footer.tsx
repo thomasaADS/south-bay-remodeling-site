@@ -32,15 +32,13 @@ export function SeoFooter({ home = false, localConsultation = false }: { home?: 
         <div>
           <strong>Explore</strong>
           <Link href="/#about">About FORMA</Link>
+          <Link href="/team">Meet Our Team</Link>
           <Link href="/projects">Projects + Reviews</Link>
           <Link href="/service-areas">Service Areas</Link>
           <Link href="/remodeling-planning-guide">Remodeling Planning Guide</Link>
           <Link href="/guides">Remodeling Guides</Link>
           <Link href="/#approach">Our Approach</Link>
           <Link href={localConsultation || home ? "#consultation" : "/#consultation"}>Book a Free Consultation</Link>
-          <a href={business.instagram} target="_blank" rel="noopener noreferrer" aria-label="FORMA on Instagram (opens in a new tab)">
-            Instagram
-          </a>
         </div>
         <div>
           <strong>South Bay</strong>
@@ -60,6 +58,11 @@ export function SeoFooter({ home = false, localConsultation = false }: { home?: 
           </address>
           <a href={`tel:${business.phoneE164}`}>{business.phoneDisplay}</a>
           <a href={`mailto:${business.email}`}>{business.email}</a>
+          <nav className="footer-social" aria-label="Find FORMA online">
+            <a href={business.instagram} target="_blank" rel="noopener noreferrer">Instagram @formadpb</a>
+            <a href={business.googleMapsUrl} target="_blank" rel="noopener noreferrer">Google Business Profile</a>
+            <a href={business.yelp} target="_blank" rel="noopener noreferrer">Yelp</a>
+          </nav>
         </div>
       </div>
       <div className="footer-bottom">

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { guides } from "./guide-content";
 import { cities, services } from "./site-data";
+import { team, teamPath } from "./team-data";
 
 const origin = "https://formadpb.com";
 // Date of the last content change to the service, city and hub pages. Update it when they change.
@@ -13,6 +14,8 @@ const updatedCitySlugs = new Set(["palo-alto", "sunnyvale"]);
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${origin}/`, lastModified: contentUpdated, changeFrequency: "monthly", priority: 1 },
+    { url: `${origin}/team` },
+    ...team.map((person) => ({url: origin + teamPath(person.slug)})),
     { url: `${origin}/services`, lastModified: contentUpdated, changeFrequency: "monthly", priority: 0.9 },
     ...services.map((service) => ({
       url: `${origin}/services/${service.slug}`,

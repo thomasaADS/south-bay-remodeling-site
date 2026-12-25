@@ -160,6 +160,8 @@ export function GoogleReviews() {
         <a href={reviewsUrl} target="_blank" rel="noopener noreferrer" aria-label="Read reviews on Google (opens in a new tab)">
           Read reviews on Google
         </a>
+        <a href={business.yelp} target="_blank" rel="noopener noreferrer">Find FORMA on Yelp</a>
+        <a href={business.instagram} target="_blank" rel="noopener noreferrer">Follow @formadpb</a>
       </div>
 
       {!failed && (
