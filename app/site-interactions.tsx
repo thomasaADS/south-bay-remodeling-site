@@ -1,13 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { SocialBrandIcon } from "./social-brand-icon";
+import { SocialStampLinks } from "./social-brand-icon";
 
 import Image from "next/image";
-import { business } from "./business";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
-const instagram = business.instagram;
 const menu = [
   ["Services", "/services"],
   ["Projects", "/projects"],
@@ -85,18 +83,7 @@ export function Navigation({ localConsultation = false }: { localConsultation?: 
           <Link href="/#about" onClick={closeMenu}>
             About FORMA
           </Link>
-          <a
-            className="social-brand-link"
-            href={instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="FORMA on Instagram (opens in a new tab)"
-            onClick={closeMenu}
-          >
-            <SocialBrandIcon brand="instagram"/> Instagram
-          </a>
-          <a className="social-brand-link" href={business.googleMapsUrl} target="_blank" rel="noopener noreferrer"><SocialBrandIcon brand="google"/>Google Business Profile</a>
-          <a className="social-brand-link" href={business.yelp} target="_blank" rel="noopener noreferrer"><SocialBrandIcon brand="yelp"/>Yelp</a>
+          <SocialStampLinks className="menu-social-stamps" onClick={closeMenu}/>
           <Link href={localConsultation ? "#consultation" : "/#consultation"} onClick={closeMenu}>
             Book a free consultation
           </Link>

@@ -1,7 +1,7 @@
 import Image from "next/image";
-import { SocialBrandIcon } from "./social-brand-icon";
+import { SocialStampLinks } from "./social-brand-icon";
 import Link from "next/link";
-import { business, siteUrl } from "./business";
+import { siteUrl } from "./business";
 import { projects, reviews, type Project, type ProjectVideo, type Review } from "./proof";
 
 /** Which items a page shows: one service's, the homepage highlights, or everything. */
@@ -103,7 +103,7 @@ export function ReviewsSection({ service, city, all, heading, withVideo = false,
           </figure>
         ))}
       </div>
-      <div className="proof-more proof-social-links"><a className="social-brand-link" href={business.yelp} target="_blank" rel="noopener noreferrer"><SocialBrandIcon brand="yelp"/>Find FORMA on Yelp</a><a className="social-brand-link" href={business.googleMapsUrl} target="_blank" rel="noopener noreferrer"><SocialBrandIcon brand="google"/>Read Google reviews</a><a className="social-brand-link" href={business.instagram} target="_blank" rel="noopener noreferrer"><SocialBrandIcon brand="instagram"/>Instagram</a></div>
+      <SocialStampLinks className="proof-more proof-social-links"/>
       {moreLink && <p className="proof-more"><Link href="/projects">See our work and client reviews</Link></p>}
     </section>
   );

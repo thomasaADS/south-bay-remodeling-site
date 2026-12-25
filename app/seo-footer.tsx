@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SocialBrandIcon } from "./social-brand-icon";
+import { SocialStampLinks } from "./social-brand-icon";
 import Image from "next/image";
 import { business } from "./business";
 import { cities, services } from "./site-data";
@@ -59,11 +59,7 @@ export function SeoFooter({ home = false, localConsultation = false }: { home?: 
           </address>
           <a href={`tel:${business.phoneE164}`}>{business.phoneDisplay}</a>
           <a href={`mailto:${business.email}`}>{business.email}</a>
-          <nav className="footer-social" aria-label="Find FORMA online">
-            <a className="social-brand-link" href={business.instagram} target="_blank" rel="noopener noreferrer"><SocialBrandIcon brand="instagram"/><span>Instagram @formadpb</span></a>
-            <a className="social-brand-link" href={business.googleMapsUrl} target="_blank" rel="noopener noreferrer"><SocialBrandIcon brand="google"/><span>Google Business Profile</span></a>
-            <a className="social-brand-link" href={business.yelp} target="_blank" rel="noopener noreferrer"><SocialBrandIcon brand="yelp"/><span>Yelp</span></a>
-          </nav>
+          <SocialStampLinks className="footer-social"/>
         </div>
       </div>
       <div className="footer-bottom">
