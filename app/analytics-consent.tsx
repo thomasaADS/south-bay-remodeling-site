@@ -108,7 +108,7 @@ export function AnalyticsConsent({ containerSnippet }: { containerSnippet: strin
             <button type="button" onClick={() => choose("denied")}>Reject optional analytics</button>
             <button type="button" onClick={() => choose("granted")}>Allow optional analytics</button>
           </div>
-          {error && <p role="alert">We could not save your preference. Optional analytics are not enabled without a saved permission. If you previously allowed analytics, clear this site's stored data and reload to withdraw that permission.</p>}
+          {error && <p role="alert">We could not save your preference. Optional analytics are not enabled without a saved permission. If you previously allowed analytics, clear this site&apos;s stored data and reload to withdraw that permission.</p>}
         </section>
       )}
     </>
