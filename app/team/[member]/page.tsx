@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SocialBrandIcon } from "../../social-brand-icon";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { business, businessId, siteUrl } from "../../business";
@@ -55,9 +56,9 @@ export default async function MemberPage({params}:Props) {
         </div>
       </section>
       <section className="team-trust member-bottom">
-        <div><p className="eyebrow">A little about me</p><h2>Experience you can build on.</h2><p>{person.bio}</p><p>FORMA’s partners have a decade of experience in the U.S. construction industry. Our team serves San Jose and surrounding South Bay communities with a connected approach to residential remodeling.</p><div className="team-trust-links"><Link href="/team">Meet the FORMA team <TeamIcon name="arrow"/></Link><Link href="/projects">View our completed work <TeamIcon name="arrow"/></Link><Link href="/#consultation">Book a free consultation <TeamIcon name="arrow"/></Link></div></div>
+        <div><p className="eyebrow">A little about me</p><h2>Experience you can build on.</h2><p>{person.bio}</p><p>FORMA’s partners have a decade of experience in the U.S. construction industry. Our team takes a connected approach to residential remodeling throughout the Bay Area.</p><div className="team-trust-links"><Link href="/team">Meet the FORMA team <TeamIcon name="arrow"/></Link><Link href="/projects">View our completed work <TeamIcon name="arrow"/></Link><Link href="/#consultation">Book a free consultation <TeamIcon name="arrow"/></Link></div></div>
         <div>
-          <div className="team-social-panel"><h3>Connect with FORMA</h3>{businessProfiles.map(profile=><a href={profile.href} key={profile.name} target="_blank" rel="noopener noreferrer"><span className="team-social-icon"><TeamIcon name={profile.icon}/></span><span><strong>{profile.name}</strong><small>{profile.detail}</small></span><TeamIcon name="arrow"/></a>)}</div>
+          <div className="team-social-panel"><h3>Connect with FORMA</h3>{businessProfiles.map(profile=><a href={profile.href} key={profile.name} target="_blank" rel="noopener noreferrer"><span className="team-social-icon"><SocialBrandIcon brand={profile.icon}/></span><span><strong>{profile.name}</strong><small>{profile.detail}</small></span><TeamIcon name="arrow"/></a>)}</div>
           <div className="team-qr-box"><div><h3>Share my contact card</h3><p>Scan to open this profile on another phone.</p><ShareCard name={person.name} url={url}/><a className="team-copy-url" href={url}>{url.replace("https://","")}</a></div><Image src={`/images/team/${person.slug}-qr.svg`} alt={`QR code linking to ${person.name}'s contact card`} width={144} height={144} unoptimized /></div>
         </div>
       </section>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { SocialBrandIcon } from "./social-brand-icon";
 
 import Image from "next/image";
 import { business } from "./business";
@@ -85,16 +86,17 @@ export function Navigation({ localConsultation = false }: { localConsultation?: 
             About FORMA
           </Link>
           <a
+            className="social-brand-link"
             href={instagram}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="FORMA on Instagram (opens in a new tab)"
             onClick={closeMenu}
           >
-            Instagram
+            <SocialBrandIcon brand="instagram"/> Instagram
           </a>
-          <a href={business.googleMapsUrl} target="_blank" rel="noopener noreferrer">Google Business Profile</a>
-          <a href={business.yelp} target="_blank" rel="noopener noreferrer">Yelp</a>
+          <a className="social-brand-link" href={business.googleMapsUrl} target="_blank" rel="noopener noreferrer"><SocialBrandIcon brand="google"/>Google Business Profile</a>
+          <a className="social-brand-link" href={business.yelp} target="_blank" rel="noopener noreferrer"><SocialBrandIcon brand="yelp"/>Yelp</a>
           <Link href={localConsultation ? "#consultation" : "/#consultation"} onClick={closeMenu}>
             Book a free consultation
           </Link>
