@@ -1,6 +1,7 @@
 // REPLACEMENT doPost + helpers ONLY. Keep the bound script's existing
 // SHEET, FIELDS, HEADERS, STATUSES, COLORS, setup(), reply(), and testLead().
-// The existing SECRET Script Property is reused. Do not rerun setup().
+// Existing SECRET remains; set FORMA_SPREADSHEET_ID in Script Properties.
+// Web-app context cannot use getActiveSpreadsheet(). Do not rerun setup().
 const FORMA_EXTRA_HEADERS = ["Lead ID","Form Stage","Updated (Pacific)","ZIP","Planning Stage","Timeline","Budget","Project Details","Contact Method","Contact Consent"];
 const FORMA_DETAIL_FIELDS = ["zip","planning_stage","timeline","budget","description","contact_method","consent"];
 const FORMA_LEAD_UUID = /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i;
@@ -48,7 +49,9 @@ function doPost(e) {
     if (!d || typeof d!=="object" || Array.isArray(d) || !formaAuth(d.secret,PropertiesService.getScriptProperties().getProperty("SECRET"))) return reply({ok:false,error:"unauthorized"});
     lock=LockService.getScriptLock();
     lock.waitLock(10000);
-    const sh=SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET);
+    const sheetId=PropertiesService.getScriptProperties().getProperty("FORMA_SPREADSHEET_ID");
+    if(typeof sheetId!=="string" || !/^[A-Za-z0-9_-]{20,150}$/.test(sheetId)) return reply({ok:false,error:"sheet_configuration"});
+    const sh=SpreadsheetApp.openById(sheetId).getSheetByName(SHEET);
     if (!sh) return reply({ok:false,error:"sheet_missing"});
     // Preserve original flat caller compatibility; this path is append-only.
     if (d.lead_id===undefined && d.stage===undefined) {

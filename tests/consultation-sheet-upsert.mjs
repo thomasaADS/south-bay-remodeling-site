@@ -18,7 +18,7 @@ function fixture(){
  isBlank:()=>Array.from({length:height},(_,y)=>Array.from({length:width},(_,x)=>read(r+y,c+x))).flat().every(v=>v===""),
  createTextFinder(term){return{matchEntireCell(){return this;},findAll(){return Array.from({length:height},(_,y)=>r+y).filter(n=>read(n,c)===term).map(n=>({getRow:()=>n}));}};}
  };}};
- const ctx=vm.createContext({HEADERS:headers,FIELDS:fields,STATUSES:["New"],SHEET:"Leads",reply:x=>x,console:{warn:()=>{}},PropertiesService:{getScriptProperties:()=>({getProperty:()=>"synthetic"})},LockService:{getScriptLock:()=>({waitLock(){assert.equal(held,false);held=true;},hasLock:()=>held,releaseLock(){held=false;}})},SpreadsheetApp:{getActiveSpreadsheet:()=>({getSheetByName:()=>sheet}),flush(){}}});
+ const ctx=vm.createContext({HEADERS:headers,FIELDS:fields,STATUSES:["New"],SHEET:"Leads",reply:x=>x,console:{warn:()=>{}},PropertiesService:{getScriptProperties:()=>({getProperty:key=>key==="SECRET"?"synthetic":key==="FORMA_SPREADSHEET_ID"?"synthetic_sheet_id_for_mock_only":null})},LockService:{getScriptLock:()=>({waitLock(){assert.equal(held,false);held=true;},hasLock:()=>held,releaseLock(){held=false;}})},SpreadsheetApp:{openById:id=>{assert.equal(id,"synthetic_sheet_id_for_mock_only");return {getSheetByName:()=>sheet};},flush(){}}});
  vm.runInContext(code,ctx);
  const post=(stage,delta={})=>ctx.doPost({postData:{contents:JSON.stringify({secret:"synthetic",lead_id:id,stage:String(stage),name:"Test Visitor",phone:"+14085550101",email:"",project:"",city:"",page:"https://formadpb.com/",utm_source:"first-source",utm_campaign:"first-campaign",gclid:"first-click",zip:"",planning_stage:"",timeline:"",budget:"",description:"",contact_method:"Phone",consent:"Confirmed",...delta})}});
  return {rows,post};
