@@ -1759,7 +1759,7 @@ footer {
     padding: 14px 10px;
   }
 
-  .mobile-menu nav a:last-child {
+  .mobile-menu nav > a:last-child {
     background: var(--forest);
     color: var(--white);
     margin-top: 10px;
@@ -3527,7 +3527,8 @@ h2 {
 .social-stamps { display:flex; flex-wrap:wrap; align-items:center; gap:10px; width:fit-content; max-width:100%; }
 .social-stamps .social-stamp-link { display:inline-flex; align-items:center; justify-content:center; flex:0 0 46px; width:46px; height:46px; min-height:46px; padding:0; color:var(--forest); border:1px solid rgba(18,61,48,.24); background:transparent; border-radius:50%; text-decoration:none; box-shadow:none; transition:transform .15s ease, border-color .15s ease, opacity .15s ease; }
 .social-stamps .social-stamp-link:hover { border-color:var(--forest); background:transparent; transform:translateY(-2px); }
-.social-stamps .social-stamp-link:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+.social-stamps .social-stamp-link:focus-visible { outline:2px solid var(--forest); outline-offset:3px; }
+.footer-social .social-stamp-link:focus-visible,.home-social-stamps .social-stamp-link:focus-visible { outline-color:var(--gold); }
 .social-brand-icon { display:inline-grid; place-items:center; width:26px; height:26px; min-width:26px; flex:0 0 26px; color:inherit; background:transparent; border:0; }
 .social-brand-icon svg { width:24px; height:24px; display:block; color:inherit; }
 .footer-social { margin-top:16px; }
