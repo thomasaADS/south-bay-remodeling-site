@@ -1,11 +1,11 @@
 import Image from "next/image";
-import { SocialBrandIcon } from "../social-brand-icon";
+import { SocialStampLinks } from "../social-brand-icon";
 import Link from "next/link";
 import { business, businessId, siteUrl } from "../business";
 import { breadcrumbSchema, pageMetadata, serializeJsonLd, webPageSchema } from "../seo";
 import { SeoFooter } from "../seo-footer";
 import { Navigation } from "../site-interactions";
-import { team, memberImage, memberUrl, teamPath, businessProfiles } from "../team-data";
+import { team, memberImage, memberUrl, teamPath } from "../team-data";
 import { TeamIcon } from "./team-icons";
 import "./team.css";
 
@@ -43,7 +43,7 @@ export default function TeamPage() {
       </section>
       <section className="team-trust">
         <div><p className="eyebrow">Build with confidence</p><h2>One connected team.</h2><p>From kitchen and bathroom remodels to home additions and full-home renovations, FORMA brings design and construction together. Explore our completed work, or speak directly with a member of our team to start planning.</p><div className="team-trust-links"><Link href="/projects">Explore completed projects <TeamIcon name="arrow"/></Link><Link href="/services">Explore our services <TeamIcon name="arrow"/></Link><Link href="/#consultation">Book a free consultation <TeamIcon name="arrow"/></Link></div></div>
-        <div className="team-social-panel"><h3>Explore FORMA online</h3>{businessProfiles.map((profile)=><a key={profile.name} href={profile.href} target="_blank" rel="noopener noreferrer"><span className="team-social-icon"><SocialBrandIcon brand={profile.icon}/></span><span><strong>{profile.name}</strong><small>{profile.detail}</small></span><TeamIcon name="arrow"/></a>)}</div>
+        <div className="team-social-panel"><h3>Explore FORMA online</h3><SocialStampLinks className="team-social-stamps"/></div>
       </section>
     </main>
     <SeoFooter/>
